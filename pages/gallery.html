@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | Aashi Forest Skool</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <style>
+    .gallery-filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:36px; justify-content:center; }
+    .filter-btn { padding:10px 22px; border-radius:999px; font-weight:700; font-size:0.88rem; background:var(--bg); color:var(--text); border:2px solid var(--border); cursor:pointer; transition:all 0.2s; }
+    .filter-btn.active,.filter-btn:hover { background:var(--blue); color:#fff; border-color:var(--blue); }
+    .gallery-masonry { columns:3; gap:16px; }
+    .gallery-item { break-inside:avoid; margin-bottom:16px; border-radius:var(--radius); overflow:hidden; position:relative; cursor:pointer; }
+    .gallery-item .gi-inner { height:200px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; transition:transform 0.4s; }
+    .gallery-item:hover .gi-inner { transform:scale(1.04); }
+    .gallery-item .gi-inner span { font-size:4rem; }
+    .gallery-item .gi-inner p { color:#fff; font-weight:700; font-size:0.88rem; }
+    .gallery-item .gi-overlay { position:absolute; inset:0; background:rgba(15,23,42,0.5); opacity:0; transition:opacity 0.3s; display:flex; align-items:center; justify-content:center; }
+    .gallery-item:hover .gi-overlay { opacity:1; }
+    .gi-overlay-icon { width:50px; height:50px; border-radius:50%; background:rgba(255,255,255,0.2); backdrop-filter:blur(8px); display:flex; align-items:center; justify-content:center; font-size:1.4rem; color:#fff; }
+    .gallery-item.tall .gi-inner { height:380px; }
+    .virtual-tour { background:linear-gradient(135deg,var(--navy),var(--blue)); border-radius:var(--radius-lg); padding:60px; text-align:center; color:#fff; }
+    .virtual-tour h3 { font-size:2rem; margin-bottom:12px; }
+    .virtual-tour p { opacity:0.85; margin-bottom:28px; max-width:480px; margin-left:auto; margin-right:auto; }
+    .video-section { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .video-card { background:var(--white); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); cursor:pointer; transition:transform var(--transition); }
+    .video-card:hover { transform:translateY(-4px); }
+    .video-thumb { height:160px; display:flex; align-items:center; justify-content:center; font-size:5rem; position:relative; }
+    .play-btn { position:absolute; width:52px; height:52px; border-radius:50%; background:rgba(255,255,255,0.88); display:flex; align-items:center; justify-content:center; font-size:1.2rem; color:var(--navy); box-shadow:0 4px 16px rgba(0,0,0,0.2); }
+    .video-card .vc-info { padding:16px; }
+    .video-card h5 { font-size:0.92rem; margin-bottom:4px; }
+    .video-card span { font-size:0.78rem; color:var(--text-light); }
+    @media(max-width:768px){ .gallery-masonry{columns:2;} .video-section{grid-template-columns:1fr 1fr;} }
+    @media(max-width:480px){ .gallery-masonry{columns:1;} .video-section{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+<div class="page-hero">
+  <div class="container">
+    <h1>Gallery</h1>
+    <p>Explore life at Aashi Forest Skool — from classrooms and labs to sports, events and nature trails.</p>
+    <div class="breadcrumb"><a href="../index.html">Home</a> › <span>Gallery</span></div>
+  </div>
+</div>
+
+<!-- Photos -->
+<section class="section" id="photos">
+  <div class="container">
+    <div class="section-heading fade-up">
+      <span class="tag">Photo Gallery</span>
+      <h2>School Life in Pictures</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="gallery-filters fade-up">
+      <button class="filter-btn active" onclick="filterGallery('all',this)">All</button>
+      <button class="filter-btn" onclick="filterGallery('campus',this)">Campus</button>
+      <button class="filter-btn" onclick="filterGallery('events',this)">Events</button>
+      <button class="filter-btn" onclick="filterGallery('sports',this)">Sports</button>
+      <button class="filter-btn" onclick="filterGallery('academics',this)">Academics</button>
+      <button class="filter-btn" onclick="filterGallery('nature',this)">Nature</button>
+    </div>
+    <div class="gallery-masonry" id="galleryGrid">
+      <div class="gallery-item" data-cat="campus">
+        <div class="gi-inner" style="background:linear-gradient(135deg,#1E3A8A,#2563EB);">
+          <span>🏫</span><p>School Main Building</p>
+        </div>
+        <div class="gi-overlay"><div class="gi-overlay-icon">🔍</div></div>
+      </div>
+      <div class="gallery-item tall" data-cat="nature">
+        <div class="gi-inner" style="background:linear-gradient(135deg,#16A34A,#22C55E);height:380px;">
+          <span>🌳</span><p>The Forest Trail</p>
+        </div>
+        <div class="gi-overlay"><div class="gi-overlay-icon">🔍</div></div>
+      </div>
+      <div class="gallery-item" data-cat="events">
+        <div class="gi-inner" style="background:linear-gradient(135deg,#7C3AED,#EC4899);">
+          <span>🎭</span><p>Annual Day 2024</p>
+        </div>
+        <div class="gi-overlay"><div class="gi-overlay-icon">🔍</div></div>
+      </div>
+      <div class="gallery-item" data-cat="sports">
+        <div class="gi-inner" style="background:linear-gradient(135deg,#EF4444,#F97316);">
+          <span>🏏</span><p>District Cricket Win</p>
+        </div>
+        <div class="gi-overlay"><div class="gi-overlay-icon">🔍</div></div>
+      </div>
+      <div class="gallery-item tall" data-cat="academics">
+        <div class="gi-inner" style="background:linear-gradient(135deg,#0EA5E9,#06B6D4);height:380px;">
+          <span>🔬</span><p>Science Lab Session</p>
+        </div>
+        <div class="gi-overlay"><div class="gi-overlay-icon">🔍</div></div>
+      </div>
+      <div class="gallery-item" data-cat="campus">
+        <div class="gi-inner" style="background:linear-gradient(135deg,#1E3A8A,#7C3AED);">
+          <span>🏊</span><p>Olympic Swimming Pool</p>
+        </div>
+        <div class="gi-overlay"><div class="gi-overlay-icon">🔍</div></div>
+      </div>
+      <div class="gallery-item" data-cat="nature">
+        <div class="gi-inner" style="background:linear-gradient(135deg,#059669,#34D399);">
+          <span>🌿</span><p>Organic Garden</p>
+        </div>
+        <div class="gi-overlay"><div class="gi-overlay-icon">🔍</div></div>
+      </div>
+      <div class="gallery-item" data-cat="events">
+        <div class="gi-inner" style="background:linear-gradient(135deg,#F59E0B,#FBBF24);">
+          <span>🏆</span><p>Prize Distribution 2024</p>
+        </div>
+        <div class="gi-overlay"><div class="gi-overlay-icon">🔍</div></div>
+      </div>
+      <div class="gallery-item" data-cat="sports">
+        <div class="gi-inner" style="background:linear-gradient(135deg,#DC2626,#7C3AED);">
+          <span>⚽</span><p>Football Match Day</p>
+        </div>
+        <div class="gi-overlay"><div class="gi-overlay-icon">🔍</div></div>
+      </div>
+      <div class="gallery-item" data-cat="academics">
+        <div class="gi-inner" style="background:linear-gradient(135deg,#1D4ED8,#0EA5E9);">
+          <span>💻</span><p>Computer Lab</p>
+        </div>
+        <div class="gi-overlay"><div class="gi-overlay-icon">🔍</div></div>
+      </div>
+      <div class="gallery-item" data-cat="nature">
+        <div class="gi-inner" style="background:linear-gradient(135deg,#15803D,#4ADE80);">
+          <span>🦋</span><p>Butterfly Park</p>
+        </div>
+        <div class="gi-overlay"><div class="gi-overlay-icon">🔍</div></div>
+      </div>
+      <div class="gallery-item" data-cat="events">
+        <div class="gi-inner" style="background:linear-gradient(135deg,#DC2626,#F97316);">
+          <span>🇮🇳</span><p>Republic Day Parade</p>
+        </div>
+        <div class="gi-overlay"><div class="gi-overlay-icon">🔍</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Videos -->
+<section class="section" id="videos" style="background:var(--sky);">
+  <div class="container">
+    <div class="section-heading fade-up">
+      <span class="tag">Videos</span>
+      <h2>School Videos</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="video-section">
+      <div class="video-card fade-up">
+        <div class="video-thumb" style="background:linear-gradient(135deg,#1E3A8A,#2563EB);">
+          🎬 <div class="play-btn">▶</div>
+        </div>
+        <div class="vc-info">
+          <h5>School Campus Tour 2025</h5>
+          <span>🕒 8:24 min • Campus & Facilities</span>
+        </div>
+      </div>
+      <div class="video-card fade-up">
+        <div class="video-thumb" style="background:linear-gradient(135deg,#16A34A,#22C55E);">
+          🎬 <div class="play-btn">▶</div>
+        </div>
+        <div class="vc-info">
+          <h5>Annual Day 2024 Highlights</h5>
+          <span>🕒 12:45 min • Cultural Events</span>
+        </div>
+      </div>
+      <div class="video-card fade-up">
+        <div class="video-thumb" style="background:linear-gradient(135deg,#F59E0B,#EF4444);">
+          🎬 <div class="play-btn">▶</div>
+        </div>
+        <div class="vc-info">
+          <h5>Sports Day Championship</h5>
+          <span>🕒 6:10 min • Sports Events</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Virtual Tour -->
+<section class="section">
+  <div class="container">
+    <div class="virtual-tour fade-up">
+      <div style="font-size:4rem;margin-bottom:16px;">🌐</div>
+      <h3>Virtual Campus Tour</h3>
+      <p>Experience our beautiful 50-acre forest campus from the comfort of your home. Explore classrooms, labs, sports facilities and the nature trail in immersive 360°.</p>
+      <a href="#" class="btn btn-gold" onclick="showToast('Virtual tour launching soon! Stay tuned.')">Launch Virtual Tour →</a>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.92);align-items:center;justify-content:center;flex-direction:column;" onclick="document.getElementById('lightbox').style.display='none';document.body.style.overflow='';">
+  <div style="font-size:10rem;" id="lbEmoji">🏫</div>
+  <div class="lb-caption" style="color:#fff;margin-top:16px;font-size:1.1rem;font-weight:600;"></div>
+  <p style="color:rgba(255,255,255,0.5);font-size:0.82rem;margin-top:8px;">Click anywhere to close</p>
+</div>
+
+<div id="footer-placeholder"></div>
+<script>
+  // Gallery filter
+  function filterGallery(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      item.style.display = (cat === 'all' || item.dataset.cat === cat) ? 'block' : 'none';
+    });
+  }
+  // Gallery lightbox (emoji version)
+  document.querySelectorAll('.gallery-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const emoji = item.querySelector('span').textContent;
+      const caption = item.querySelector('p').textContent;
+      document.getElementById('lbEmoji').textContent = emoji;
+      document.querySelector('.lb-caption').textContent = caption;
+      const lb = document.getElementById('lightbox');
+      lb.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  const base = '../';
+  fetch(base+'partials/header.html').then(r=>r.text()).then(h=>{ document.getElementById('header-placeholder').innerHTML=h; });
+  fetch(base+'partials/footer.html').then(r=>r.text()).then(f=>{ document.getElementById('footer-placeholder').innerHTML=f; });
+</script>
+<script src="../js/main.js"></script>
+</body>
+</html>

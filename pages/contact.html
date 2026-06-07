@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Aashi Forest Skool</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <style>
+    .contact-main-grid { display:grid; grid-template-columns:1fr 1.4fr; gap:48px; align-items:start; }
+    .contact-info-cards { display:flex; flex-direction:column; gap:16px; }
+    .ci-card { display:flex; gap:16px; align-items:flex-start; padding:22px; background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow); }
+    .ci-icon { width:52px; height:52px; flex-shrink:0; border-radius:14px; background:linear-gradient(135deg,var(--navy),var(--blue)); display:flex; align-items:center; justify-content:center; font-size:1.4rem; }
+    .ci-body h5 { font-size:0.95rem; margin-bottom:4px; }
+    .ci-body p,.ci-body a { font-size:0.88rem; color:var(--text-light); display:block; margin-bottom:2px; }
+    .ci-body a:hover { color:var(--blue); }
+    .contact-form-card { background:var(--white); border-radius:var(--radius-lg); padding:40px; box-shadow:var(--shadow-lg); }
+    .contact-form-card h3 { font-size:1.6rem; margin-bottom:6px; }
+    .contact-form-card > p { color:var(--text-light); margin-bottom:28px; font-size:0.92rem; }
+    .map-placeholder { border-radius:var(--radius-lg); overflow:hidden; background:linear-gradient(135deg,#DBEAFE,#EDE9FE); height:360px; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:16px; }
+    .map-placeholder span { font-size:5rem; }
+    .map-placeholder p { font-size:0.95rem; color:var(--text-light); text-align:center; max-width:300px; }
+    .dept-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .dept-card { padding:24px; background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow); border-top:4px solid var(--blue); }
+    .dept-card h5 { font-size:0.95rem; margin-bottom:10px; }
+    .dept-card p { font-size:0.82rem; color:var(--text-light); margin-bottom:6px; }
+    .dept-card a { font-size:0.82rem; color:var(--blue); font-weight:600; }
+    @media(max-width:900px){ .contact-main-grid{grid-template-columns:1fr;} .dept-grid{grid-template-columns:1fr 1fr;} }
+    @media(max-width:480px){ .dept-grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+<div class="page-hero">
+  <div class="container">
+    <h1>Contact Us</h1>
+    <p>We're always happy to hear from you. Reach out to us for admissions, queries, or just to say hello!</p>
+    <div class="breadcrumb"><a href="../index.html">Home</a> › <span>Contact</span></div>
+  </div>
+</div>
+
+<!-- Main Contact -->
+<section class="section">
+  <div class="container">
+    <div class="contact-main-grid">
+      <!-- Info -->
+      <div>
+        <div class="section-heading" style="text-align:left;margin-bottom:28px;">
+          <span class="tag">Get in Touch</span>
+          <h2>We'd Love to Hear From You</h2>
+          <div class="divider" style="margin-left:0;"></div>
+        </div>
+        <div class="contact-info-cards">
+          <div class="ci-card fade-up">
+            <div class="ci-icon">📍</div>
+            <div class="ci-body">
+              <h5>Our Address</h5>
+              <p>Aashi Forest Skool, Forest Road,</p>
+              <p>Green Valley, Pune – 411001,</p>
+              <p>Maharashtra, India</p>
+            </div>
+          </div>
+          <div class="ci-card fade-up">
+            <div class="ci-icon">📞</div>
+            <div class="ci-body">
+              <h5>Phone Numbers</h5>
+              <a href="tel:+912012345678">+91 20 1234 5678 (Main Office)</a>
+              <a href="tel:+919876543210">+91 98765 43210 (Admissions)</a>
+              <a href="tel:+919876543211">+91 98765 43211 (Principal's Office)</a>
+            </div>
+          </div>
+          <div class="ci-card fade-up">
+            <div class="ci-icon">✉</div>
+            <div class="ci-body">
+              <h5>Email Addresses</h5>
+              <a href="mailto:info@aashiforestskool.com">info@aashiforestskool.com (General)</a>
+              <a href="mailto:admissions@aashiforestskool.com">admissions@aashiforestskool.com</a>
+              <a href="mailto:principal@aashiforestskool.com">principal@aashiforestskool.com</a>
+            </div>
+          </div>
+          <div class="ci-card fade-up">
+            <div class="ci-icon">🕒</div>
+            <div class="ci-body">
+              <h5>Working Hours</h5>
+              <p>Monday – Friday: 8:00 AM – 5:00 PM</p>
+              <p>Saturday: 9:00 AM – 1:00 PM</p>
+              <p>Sunday & Holidays: Closed</p>
+            </div>
+          </div>
+        </div>
+        <!-- Social -->
+        <div style="margin-top:24px;padding:22px;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);">
+          <h5 style="margin-bottom:14px;">Follow Us on Social Media</h5>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="#" class="btn btn-outline" style="padding:8px 18px;font-size:0.82rem;">f Facebook</a>
+            <a href="#" class="btn btn-outline" style="padding:8px 18px;font-size:0.82rem;">ig Instagram</a>
+            <a href="#" class="btn btn-outline" style="padding:8px 18px;font-size:0.82rem;">▶ YouTube</a>
+            <a href="#" class="btn btn-outline" style="padding:8px 18px;font-size:0.82rem;">in LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="contact-form-card fade-up">
+        <h3>Send Us a Message</h3>
+        <p>Fill in the form below and we'll respond within 1 business day.</p>
+        <form onsubmit="handleContact(event)">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div class="form-group">
+              <label class="form-label">Your Name *</label>
+              <input type="text" class="form-input" placeholder="Full name" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number</label>
+              <input type="tel" class="form-input" placeholder="+91 XXXXX XXXXX">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address *</label>
+            <input type="email" class="form-input" placeholder="your@email.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Subject *</label>
+            <select class="form-select" required>
+              <option value="">Select a subject</option>
+              <option>Admission Enquiry</option>
+              <option>Fee Structure</option>
+              <option>Academic Query</option>
+              <option>Transport Enquiry</option>
+              <option>Complaint / Feedback</option>
+              <option>Partnership / Collaboration</option>
+              <option>Media / Press Enquiry</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message *</label>
+            <textarea class="form-textarea" rows="5" placeholder="Write your message here..." required></textarea>
+          </div>
+          <div class="form-group" style="display:flex;align-items:center;gap:10px;">
+            <input type="checkbox" required style="width:18px;height:18px;flex-shrink:0;">
+            <span style="font-size:0.85rem;color:var(--text-light);">I agree to the privacy policy and consent to being contacted by Aashi Forest Skool. *</span>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:15px;">Send Message →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Map -->
+<section class="section-sm" style="background:var(--sky);">
+  <div class="container">
+    <div class="section-heading fade-up">
+      <span class="tag">Find Us</span>
+      <h2>Our Location</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="map-placeholder fade-up">
+      <span>📍</span>
+      <p><strong>Aashi Forest Skool</strong><br>Forest Road, Green Valley<br>Pune – 411001, Maharashtra</p>
+      <a href="https://maps.google.com" target="_blank" class="btn btn-primary">Open in Google Maps →</a>
+    </div>
+    <div style="display:flex;gap:20px;flex-wrap:wrap;margin-top:20px;">
+      <div class="card" style="padding:20px;flex:1;min-width:200px;display:flex;gap:14px;align-items:center;">
+        <span style="font-size:2rem;">🚌</span>
+        <div><h5 style="font-size:0.92rem;">By Bus</h5><p style="font-size:0.82rem;color:var(--text-light);margin:0;">PMPML Route 12, 34, 56 stop at Green Valley Gate</p></div>
+      </div>
+      <div class="card" style="padding:20px;flex:1;min-width:200px;display:flex;gap:14px;align-items:center;">
+        <span style="font-size:2rem;">🚇</span>
+        <div><h5 style="font-size:0.92rem;">By Metro</h5><p style="font-size:0.82rem;color:var(--text-light);margin:0;">Nearest metro: Green Valley Station (2 km, auto available)</p></div>
+      </div>
+      <div class="card" style="padding:20px;flex:1;min-width:200px;display:flex;gap:14px;align-items:center;">
+        <span style="font-size:2rem;">🚗</span>
+        <div><h5 style="font-size:0.92rem;">By Car</h5><p style="font-size:0.82rem;color:var(--text-light);margin:0;">Ample free parking inside campus. GPS: 18.5204° N, 73.8567° E</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Department Contacts -->
+<section class="section">
+  <div class="container">
+    <div class="section-heading fade-up">
+      <span class="tag">Departments</span>
+      <h2>Department-wise Contacts</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="dept-grid">
+      <div class="dept-card fade-up">
+        <h5>📝 Admissions Office</h5>
+        <p>For new admissions, seat availability, and the application process.</p>
+        <a href="tel:+919876543210">+91 98765 43210</a><br>
+        <a href="mailto:admissions@aashiforestskool.com">admissions@aashiforestskool.com</a>
+      </div>
+      <div class="dept-card fade-up">
+        <h5>💰 Accounts / Fees</h5>
+        <p>Fee payments, receipts, scholarship queries and financial assistance.</p>
+        <a href="tel:+912012345679">+91 20 1234 5679</a><br>
+        <a href="mailto:fees@aashiforestskool.com">fees@aashiforestskool.com</a>
+      </div>
+      <div class="dept-card fade-up">
+        <h5>📚 Academics Office</h5>
+        <p>Syllabus, academic calendar, exam schedules and study materials.</p>
+        <a href="tel:+912012345680">+91 20 1234 5680</a><br>
+        <a href="mailto:academics@aashiforestskool.com">academics@aashiforestskool.com</a>
+      </div>
+      <div class="dept-card fade-up">
+        <h5>🚌 Transport Office</h5>
+        <p>School bus routes, timings, GPS tracking and transport fees.</p>
+        <a href="tel:+912012345681">+91 20 1234 5681</a><br>
+        <a href="mailto:transport@aashiforestskool.com">transport@aashiforestskool.com</a>
+      </div>
+      <div class="dept-card fade-up">
+        <h5>❤️ Counseling Cell</h5>
+        <p>Student welfare, mental health support and parent counseling.</p>
+        <a href="tel:+912012345682">+91 20 1234 5682</a><br>
+        <a href="mailto:counseling@aashiforestskool.com">counseling@aashiforestskool.com</a>
+      </div>
+      <div class="dept-card fade-up">
+        <h5>⚽ Sports Department</h5>
+        <p>Sports programs, team selections, equipment and facilities.</p>
+        <a href="tel:+912012345683">+91 20 1234 5683</a><br>
+        <a href="mailto:sports@aashiforestskool.com">sports@aashiforestskool.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script>
+  function handleContact(e) {
+    e.preventDefault();
+    showToast('✅ Message sent! We\'ll reply within 1 business day.');
+    e.target.reset();
+  }
+  const base = '../';
+  fetch(base+'partials/header.html').then(r=>r.text()).then(h=>{ document.getElementById('header-placeholder').innerHTML=h; });
+  fetch(base+'partials/footer.html').then(r=>r.text()).then(f=>{ document.getElementById('footer-placeholder').innerHTML=f; });
+</script>
+<script src="../js/main.js"></script>
+</body>
+</html>

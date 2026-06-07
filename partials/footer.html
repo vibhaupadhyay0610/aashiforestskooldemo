@@ -1,0 +1,161 @@
+<!-- ============================================================
+     AASHI FOREST SKOOL — Common Footer
+     ============================================================ -->
+
+<!-- Footer CTA / Newsletter -->
+<footer class="site-footer">
+  <div class="footer-cta">
+    <div class="container">
+      <div class="footer-cta-text">
+        <h3>Stay Updated with School News</h3>
+        <p>Subscribe to our newsletter for latest announcements, events & results.</p>
+      </div>
+      <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+        <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+        <button type="submit" class="btn btn-gold">Subscribe →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer Main -->
+  <div class="footer-main">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- About -->
+        <div class="footer-col footer-about">
+          <div class="footer-logo">
+            <div class="footer-logo-icon">🌿</div>
+            <div>
+              <div class="school-name">Aashi Forest Skool</div>
+              <div style="font-size:0.72rem;opacity:0.6;letter-spacing:1px;">Est. 2005</div>
+            </div>
+          </div>
+          <p>A premier institution nestled in nature, nurturing young minds with holistic education that blends academic excellence with environmental awareness and character development.</p>
+          <div class="footer-social">
+            <a href="#" title="Facebook">f</a>
+            <a href="#" title="Instagram" style="font-style:italic">ig</a>
+            <a href="#" title="YouTube">▶</a>
+            <a href="#" title="Twitter">𝕏</a>
+            <a href="#" title="LinkedIn">in</a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="pages/about.html">About School</a></li>
+            <li><a href="pages/academics.html">Academics</a></li>
+            <li><a href="pages/admissions.html">Admissions</a></li>
+            <li><a href="pages/students.html">Student Corner</a></li>
+            <li><a href="pages/gallery.html">Gallery</a></li>
+            <li><a href="pages/achievements.html">Achievements</a></li>
+            <li><a href="pages/faculty.html">Faculty</a></li>
+            <li><a href="pages/contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Academics -->
+        <div class="footer-col">
+          <h4>Academics</h4>
+          <ul class="footer-links">
+            <li><a href="pages/academics.html#courses">Pre-Primary</a></li>
+            <li><a href="pages/academics.html#courses">Primary (I–V)</a></li>
+            <li><a href="pages/academics.html#courses">Middle School (VI–VIII)</a></li>
+            <li><a href="pages/academics.html#courses">Secondary (IX–X)</a></li>
+            <li><a href="pages/academics.html#courses">Senior Secondary (XI–XII)</a></li>
+            <li><a href="pages/academics.html#syllabus">Download Syllabus</a></li>
+            <li><a href="pages/academics.html#calendar">Academic Calendar</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-col">
+          <h4>Contact Info</h4>
+          <div class="footer-contact-item">
+            <div class="contact-icon">📍</div>
+            <div class="contact-detail">
+              <strong>Address</strong>
+              <span>Forest Road, Green Valley, Pune – 411001, Maharashtra</span>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <div class="contact-icon">📞</div>
+            <div class="contact-detail">
+              <strong>Phone</strong>
+              <a href="tel:+912012345678">+91 20 1234 5678</a><br>
+              <a href="tel:+919876543210">+91 98765 43210</a>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <div class="contact-icon">✉</div>
+            <div class="contact-detail">
+              <strong>Email</strong>
+              <a href="mailto:info@aashiforestskool.com">info@aashiforestskool.com</a>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <div class="contact-icon">🕒</div>
+            <div class="contact-detail">
+              <strong>School Hours</strong>
+              <span>Mon–Sat: 8:00 AM – 4:00 PM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Bottom -->
+  <div class="footer-bottom">
+    <div class="container">
+      <p class="copyright">© 2025 <a href="#">Aashi Forest Skool</a>. All Rights Reserved. Designed with ❤️ for Excellence in Education.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Sitemap</a>
+        <a href="#">RTI</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button id="back-to-top" title="Back to Top">↑</button>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✅</span>
+  <span id="toastMsg">Success!</span>
+</div>
+
+<!-- Chatbot FAB -->
+<button class="chatbot-fab" id="chatbotFab" title="Chat with us">
+  💬
+  <span class="pulse"></span>
+</button>
+
+<!-- Chatbot Window -->
+<div class="chatbot-window" id="chatbotWindow">
+  <div class="chatbot-header">
+    <div class="chatbot-avatar">🤖</div>
+    <div class="chatbot-info">
+      <h5>AashiBot</h5>
+      <span><span class="online-dot"></span> Online – Here to help!</span>
+    </div>
+    <button class="chatbot-close" id="chatbotClose">✕</button>
+  </div>
+  <div class="chatbot-messages" id="chatMessages">
+    <div class="chat-msg bot">👋 Hello! I'm AashiBot. How can I help you today?</div>
+  </div>
+  <div class="chat-options" id="chatOptions">
+    <span class="chat-opt" onclick="chatReply('Admissions')">📝 Admissions</span>
+    <span class="chat-opt" onclick="chatReply('Fee Structure')">💰 Fees</span>
+    <span class="chat-opt" onclick="chatReply('Results')">📊 Results</span>
+    <span class="chat-opt" onclick="chatReply('Contact')">📞 Contact</span>
+  </div>
+  <div class="chatbot-input">
+    <input type="text" id="chatInput" placeholder="Type your question..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button class="chatbot-send" onclick="sendChat()">➤</button>
+  </div>
+</div>

@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aashi Forest Skool – A premier nature-integrated school offering holistic education from Pre-Primary to Class XII in Pune, Maharashtra.">
+  <title>Aashi Forest Skool | Learning Rooted in Nature</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<div id="header-placeholder"></div>
+
+<!-- ══════════════════════════════════════════════
+     HERO SLIDER
+══════════════════════════════════════════════ -->
+<section class="hero-section">
+  <div class="hero-slides">
+
+    <div class="hero-slide active" style="background:linear-gradient(135deg,rgba(15,31,74,0.82),rgba(37,99,235,0.65)),url('https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1600&q=80') center/cover no-repeat;">
+      <div class="hero-content">
+        <span class="hero-tag fade-up">🏆 Ranked #1 in Pune District 2024</span>
+        <h1 class="fade-up">Where Nature Meets<br><span>Excellence</span></h1>
+        <p class="fade-up">Nurturing curious minds with world-class education in a serene forest environment since 2005.</p>
+        <div class="hero-actions fade-up">
+          <a href="pages/admissions.html#apply" class="btn btn-gold">Apply for 2025-26 →</a>
+          <a href="pages/about.html" class="btn btn-white">Discover Our School</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-slide" style="background:linear-gradient(135deg,rgba(15,31,74,0.80),rgba(22,163,74,0.55)),url('https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1600&q=80') center/cover no-repeat;">
+      <div class="hero-content">
+        <span class="hero-tag fade-up">🎓 98.4% Board Results 2024</span>
+        <h1 class="fade-up">Shaping Tomorrow's<br><span>Leaders Today</span></h1>
+        <p class="fade-up">Our holistic curriculum balances academics, arts, sports and environmental stewardship for every child.</p>
+        <div class="hero-actions fade-up">
+          <a href="pages/academics.html" class="btn btn-gold">Explore Academics →</a>
+          <a href="pages/gallery.html" class="btn btn-white">View Gallery</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-slide" style="background:linear-gradient(135deg,rgba(15,31,74,0.82),rgba(245,158,11,0.45)),url('https://images.unsplash.com/photo-1544717305-2782549b5136?w=1600&q=80') center/cover no-repeat;">
+      <div class="hero-content">
+        <span class="hero-tag fade-up">🌿 Nature-Integrated Learning</span>
+        <h1 class="fade-up">Education Beyond<br><span>Boundaries</span></h1>
+        <p class="fade-up">Over 2,500 students, 120 dedicated faculty, 50+ acres of lush campus — a community like no other.</p>
+        <div class="hero-actions fade-up">
+          <a href="pages/contact.html" class="btn btn-gold">Schedule a Visit →</a>
+          <a href="pages/students.html" class="btn btn-white">Student Corner</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Controls -->
+  <button class="hero-arrow" id="heroPrev">&#8249;</button>
+  <button class="hero-arrow hero-arrow-right" id="heroNext">&#8250;</button>
+  <div class="hero-dots">
+    <button class="hero-dot active"></button>
+    <button class="hero-dot"></button>
+    <button class="hero-dot"></button>
+  </div>
+
+  <!-- Quick Links Bar -->
+  <div class="quick-links-bar">
+    <div class="container">
+      <div class="quick-links">
+        <a href="pages/admissions.html" class="quick-link"><span>📝</span><strong>Admissions</strong></a>
+        <a href="pages/students.html#results" class="quick-link"><span>📊</span><strong>Results</strong></a>
+        <a href="pages/admissions.html#fees" class="quick-link"><span>💰</span><strong>Fee Structure</strong></a>
+        <a href="pages/academics.html#calendar" class="quick-link"><span>📅</span><strong>Academic Calendar</strong></a>
+        <a href="pages/contact.html" class="quick-link"><span>📞</span><strong>Contact Us</strong></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     STATS STRIP
+══════════════════════════════════════════════ -->
+<div class="stats-strip">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <span class="stat-number" data-target="2500" data-suffix="+">0</span>
+        <span class="stat-label">Happy Students</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-target="120" data-suffix="+">0</span>
+        <span class="stat-label">Expert Faculty</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-target="50" data-suffix="+">0</span>
+        <span class="stat-label">Acres of Campus</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-target="98" data-suffix="%">0</span>
+        <span class="stat-label">Board Pass Rate</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     ABOUT SNIPPET
+══════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="about-home-grid">
+      <div class="about-home-img fade-in">
+        <div class="img-stack">
+          <div class="img-main" style="background:linear-gradient(135deg,#1E3A8A,#2563EB);border-radius:24px;height:400px;display:flex;align-items:center;justify-content:center;font-size:8rem;">🏫</div>
+          <div class="img-badge glass">
+            <span>🏆</span>
+            <div>
+              <strong>20 Years</strong>
+              <span>of Excellence</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about-home-text fade-up">
+        <div class="section-heading" style="text-align:left;margin-bottom:28px;">
+          <span class="tag">About Us</span>
+          <h2>A School Where Every Child Thrives</h2>
+          <div class="divider" style="margin-left:0;"></div>
+        </div>
+        <p style="color:var(--text-light);margin-bottom:18px;font-size:1.05rem;">Founded in 2005, Aashi Forest Skool is nestled amidst 50 acres of lush greenery in Pune. We blend rigorous academics with environmental education, arts, sports, and character building — crafting well-rounded individuals ready for tomorrow's challenges.</p>
+        <p style="color:var(--text-light);margin-bottom:28px;">Affiliated with CBSE, our school offers classes from Pre-Primary through Class XII with state-of-the-art labs, a 5000-book library, Olympic-size sports grounds, and dedicated innovation spaces.</p>
+        <div class="about-pillars">
+          <div class="pillar"><span>🎯</span><div><strong>Vision-Driven</strong><p>Clear goals for every student</p></div></div>
+          <div class="pillar"><span>🌿</span><div><strong>Eco-Integrated</strong><p>Nature as our classroom</p></div></div>
+          <div class="pillar"><span>💡</span><div><strong>Innovation-First</strong><p>STEM & creative thinking</p></div></div>
+          <div class="pillar"><span>🤝</span><div><strong>Community-Centric</strong><p>Parents & school as partners</p></div></div>
+        </div>
+        <a href="pages/about.html" class="btn btn-primary" style="margin-top:24px;">Learn More About Us →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     WHY CHOOSE US
+══════════════════════════════════════════════ -->
+<section class="section" style="background:var(--sky);">
+  <div class="container">
+    <div class="section-heading fade-up">
+      <span class="tag">Why Choose Us</span>
+      <h2>The Aashi Forest Skool Difference</h2>
+      <p>We go beyond textbooks to create lifelong learners and responsible citizens.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="grid-3">
+      <div class="card why-card fade-up">
+        <div class="why-icon" style="background:linear-gradient(135deg,#DBEAFE,#93C5FD);">🌳</div>
+        <h3>Nature-Integrated Campus</h3>
+        <p>Our 50-acre campus with forests, gardens and nature trails makes learning immersive and joyful every single day.</p>
+      </div>
+      <div class="card why-card fade-up">
+        <div class="why-icon" style="background:linear-gradient(135deg,#FEF3C7,#FDE68A);">🏆</div>
+        <h3>Award-Winning Faculty</h3>
+        <p>120+ qualified educators, 60% with post-graduate degrees, dedicated to personalized attention for each child.</p>
+      </div>
+      <div class="card why-card fade-up">
+        <div class="why-icon" style="background:linear-gradient(135deg,#DCFCE7,#86EFAC);">💻</div>
+        <h3>Smart Classrooms</h3>
+        <p>100% digitally-equipped classrooms with AI learning tools, 3D labs, and high-speed campus-wide internet.</p>
+      </div>
+      <div class="card why-card fade-up">
+        <div class="why-icon" style="background:linear-gradient(135deg,#FCE7F3,#F9A8D4);">⚽</div>
+        <h3>World-Class Sports</h3>
+        <p>Olympic-size swimming pool, cricket ground, basketball courts, football field, and 20+ sports disciplines.</p>
+      </div>
+      <div class="card why-card fade-up">
+        <div class="why-icon" style="background:linear-gradient(135deg,#EDE9FE,#C4B5FD);">🎨</div>
+        <h3>Arts & Culture</h3>
+        <p>Dedicated studios for music, dance, drama, painting and pottery — nurturing creativity alongside academics.</p>
+      </div>
+      <div class="card why-card fade-up">
+        <div class="why-icon" style="background:linear-gradient(135deg,#FEE2E2,#FCA5A5);">🛡️</div>
+        <h3>Safe & Secure Campus</h3>
+        <p>24×7 CCTV surveillance, biometric access, trained security staff, and GPS-enabled school transport system.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     ACADEMIC PROGRAMS
+══════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-heading fade-up">
+      <span class="tag">Academics</span>
+      <h2>Academic Programs We Offer</h2>
+      <p>From playful early learning to rigorous senior secondary — a seamless journey of growth.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="programs-grid">
+      <div class="program-card fade-up" style="--clr:#3B82F6;">
+        <div class="program-icon">🌈</div>
+        <h3>Pre-Primary</h3>
+        <p>LKG & UKG</p>
+        <ul>
+          <li>Play-based learning</li>
+          <li>Phonics & Numeracy</li>
+          <li>Sensory development</li>
+        </ul>
+        <a href="pages/academics.html" class="program-link">Explore →</a>
+      </div>
+      <div class="program-card fade-up" style="--clr:#10B981;">
+        <div class="program-icon">📖</div>
+        <h3>Primary</h3>
+        <p>Class I – V</p>
+        <ul>
+          <li>CBSE Curriculum</li>
+          <li>Activity-based learning</li>
+          <li>STEM foundations</li>
+        </ul>
+        <a href="pages/academics.html" class="program-link">Explore →</a>
+      </div>
+      <div class="program-card fade-up" style="--clr:#F59E0B;">
+        <div class="program-icon">🔬</div>
+        <h3>Middle School</h3>
+        <p>Class VI – VIII</p>
+        <ul>
+          <li>Science & Maths labs</li>
+          <li>Project-based learning</li>
+          <li>Leadership programs</li>
+        </ul>
+        <a href="pages/academics.html" class="program-link">Explore →</a>
+      </div>
+      <div class="program-card fade-up" style="--clr:#8B5CF6;">
+        <div class="program-icon">📐</div>
+        <h3>Secondary</h3>
+        <p>Class IX – X</p>
+        <ul>
+          <li>Board exam prep</li>
+          <li>Skill development</li>
+          <li>Career counseling</li>
+        </ul>
+        <a href="pages/academics.html" class="program-link">Explore →</a>
+      </div>
+      <div class="program-card fade-up" style="--clr:#EF4444;">
+        <div class="program-icon">🎓</div>
+        <h3>Senior Secondary</h3>
+        <p>Class XI – XII</p>
+        <ul>
+          <li>Science / Commerce / Arts</li>
+          <li>JEE / NEET coaching</li>
+          <li>Internship programs</li>
+        </ul>
+        <a href="pages/academics.html" class="program-link">Explore →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     NEWS & EVENTS
+══════════════════════════════════════════════ -->
+<section class="section" style="background:var(--bg);">
+  <div class="container">
+    <div class="news-events-grid">
+      <!-- News -->
+      <div>
+        <div class="section-heading" style="text-align:left;margin-bottom:28px;" >
+          <span class="tag">Latest News</span>
+          <h2>School Updates</h2>
+          <div class="divider" style="margin-left:0;"></div>
+        </div>
+        <div class="news-list">
+          <div class="news-item card fade-up">
+            <div class="news-date"><strong>15</strong><span>Nov</span></div>
+            <div class="news-body">
+              <span class="badge badge-blue">Academic</span>
+              <h4>Annual Science Exhibition Results Announced</h4>
+              <p>Students from Classes VI–XII showcased 85+ innovative projects. Top 10 projects will represent at State level.</p>
+            </div>
+          </div>
+          <div class="news-item card fade-up">
+            <div class="news-date"><strong>10</strong><span>Nov</span></div>
+            <div class="news-body">
+              <span class="badge badge-gold">Sports</span>
+              <h4>Our Cricket Team Wins District Championship!</h4>
+              <p>The Under-17 cricket team clinched the district trophy defeating 18 schools in a thrilling final.</p>
+            </div>
+          </div>
+          <div class="news-item card fade-up">
+            <div class="news-date"><strong>05</strong><span>Nov</span></div>
+            <div class="news-body">
+              <span class="badge badge-green">Admissions</span>
+              <h4>Admissions Open for 2025-26 Academic Year</h4>
+              <p>Online applications now live. Limited seats in Classes LKG, I, VI, IX and XI. Apply before 31 January 2025.</p>
+            </div>
+          </div>
+        </div>
+        <a href="pages/about.html" class="btn btn-outline" style="margin-top:16px;">All News →</a>
+      </div>
+
+      <!-- Events / Countdown -->
+      <div>
+        <div class="section-heading" style="text-align:left;margin-bottom:28px;">
+          <span class="tag">Upcoming Events</span>
+          <h2>Mark Your Calendar</h2>
+          <div class="divider" style="margin-left:0;"></div>
+        </div>
+
+        <!-- Countdown -->
+        <div class="countdown-card card fade-up">
+          <div class="countdown-header">
+            <span>🎭</span>
+            <div>
+              <h4>Annual Day 2025</h4>
+              <p>15 December 2025 • School Auditorium</p>
+            </div>
+          </div>
+          <div class="countdown" id="countdown"></div>
+        </div>
+
+        <div class="events-list">
+          <div class="event-item fade-up">
+            <div class="event-date" style="background:#DBEAFE;color:#1E3A8A;"><strong>Dec 08</strong></div>
+            <div class="event-info">
+              <h5>Forest Trail Excursion – Cl. VI–X</h5>
+              <span>📍 Sinhagad Forest Trail • 6:00 AM</span>
+            </div>
+          </div>
+          <div class="event-item fade-up">
+            <div class="event-date" style="background:#FEF3C7;color:#92400E;"><strong>Dec 15</strong></div>
+            <div class="event-info">
+              <h5>Annual Day & Prize Distribution</h5>
+              <span>🎭 School Auditorium • 5:00 PM</span>
+            </div>
+          </div>
+          <div class="event-item fade-up">
+            <div class="event-date" style="background:#DCFCE7;color:#14532D;"><strong>Jan 05</strong></div>
+            <div class="event-info">
+              <h5>Pre-Board Examinations Begin</h5>
+              <span>📝 All Classes IX–XII</span>
+            </div>
+          </div>
+          <div class="event-item fade-up">
+            <div class="event-date" style="background:#FCE7F3;color:#831843;"><strong>Jan 26</strong></div>
+            <div class="event-info">
+              <h5>Republic Day Celebration</h5>
+              <span>🇮🇳 School Ground • 8:00 AM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════════════ -->
+<section class="section testimonials-section">
+  <div class="container">
+    <div class="section-heading fade-up">
+      <span class="tag">Testimonials</span>
+      <h2>What Our Community Says</h2>
+      <p>Hear from students, parents and alumni about their Aashi Forest Skool experience.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="testimonials-carousel">
+      <div class="testimonial-slide active">
+        <div class="testimonial-card glass">
+          <div class="quote-icon">"</div>
+          <p>Aashi Forest Skool completely transformed my daughter's approach to learning. The blend of nature and academics is something no other school offers. She's now at IIT Bombay — we couldn't be prouder!</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">👩</div>
+            <div>
+              <strong>Mrs. Priya Sharma</strong>
+              <span>Parent of Ananya Sharma, Class XII (2022)</span>
+            </div>
+          </div>
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+        </div>
+      </div>
+      <div class="testimonial-slide">
+        <div class="testimonial-card glass">
+          <div class="quote-icon">"</div>
+          <p>The teachers here don't just teach — they mentor. I learned to love science because my teacher took us on forest walks explaining ecosystems. I'm now pursuing Environmental Engineering at Pune University.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">👦</div>
+            <div>
+              <strong>Rohan Desai</strong>
+              <span>Alumni, Class XII (2021)</span>
+            </div>
+          </div>
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+        </div>
+      </div>
+      <div class="testimonial-slide">
+        <div class="testimonial-card glass">
+          <div class="quote-icon">"</div>
+          <p>As a working parent, I was worried about my son's screen time. This school's nature-first approach has made him love outdoor activities, reading and creative projects. Best decision we ever made!</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">👨</div>
+            <div>
+              <strong>Mr. Vikram Nair</strong>
+              <span>Parent of Arjun Nair, Class VIII</span>
+            </div>
+          </div>
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+        </div>
+      </div>
+      <div class="carousel-dots" style="text-align:center;margin-top:24px;">
+        <button class="carousel-dot active"></button>
+        <button class="carousel-dot"></button>
+        <button class="carousel-dot"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     GALLERY PREVIEW
+══════════════════════════════════════════════ -->
+<section class="section" style="background:var(--sky);">
+  <div class="container">
+    <div class="section-heading fade-up">
+      <span class="tag">Gallery</span>
+      <h2>Life at Aashi Forest Skool</h2>
+      <p>A glimpse of our vibrant campus, events and student activities.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="gallery-preview-grid">
+      <div class="gallery-preview-item gp-large fade-in" style="background:linear-gradient(135deg,#1E3A8A,#2563EB);">
+        <span>🏫</span><p>School Campus</p>
+      </div>
+      <div class="gallery-preview-item fade-in" style="background:linear-gradient(135deg,#16A34A,#22C55E);">
+        <span>🌳</span><p>Nature Trail</p>
+      </div>
+      <div class="gallery-preview-item fade-in" style="background:linear-gradient(135deg,#F59E0B,#EF4444);">
+        <span>🏆</span><p>Sports Day</p>
+      </div>
+      <div class="gallery-preview-item fade-in" style="background:linear-gradient(135deg,#8B5CF6,#EC4899);">
+        <span>🎭</span><p>Annual Day</p>
+      </div>
+      <div class="gallery-preview-item fade-in" style="background:linear-gradient(135deg,#0EA5E9,#06B6D4);">
+        <span>🔬</span><p>Science Lab</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:32px;">
+      <a href="pages/gallery.html" class="btn btn-primary">View Full Gallery →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     ACHIEVEMENTS
+══════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-heading fade-up">
+      <span class="tag">Achievements</span>
+      <h2>Pride of Our School</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="grid-4">
+      <div class="achievement-card card fade-up">
+        <div class="ach-icon">🥇</div>
+        <h4>State Science Olympiad</h4>
+        <p>1st Place, 3 consecutive years</p>
+        <span class="badge badge-gold">2022, 2023, 2024</span>
+      </div>
+      <div class="achievement-card card fade-up">
+        <div class="ach-icon">🏏</div>
+        <h4>District Cricket Champions</h4>
+        <p>Under-17 team, undefeated season</p>
+        <span class="badge badge-blue">2024</span>
+      </div>
+      <div class="achievement-card card fade-up">
+        <div class="ach-icon">🎨</div>
+        <h4>National Art Competition</h4>
+        <p>5 students in top 10 nationally</p>
+        <span class="badge badge-green">2024</span>
+      </div>
+      <div class="achievement-card card fade-up">
+        <div class="ach-icon">🌍</div>
+        <h4>Green School Award</h4>
+        <p>Best Eco-Friendly School, Pune</p>
+        <span class="badge badge-gold">2024</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     PRINCIPAL'S MESSAGE
+══════════════════════════════════════════════ -->
+<section class="section principal-section">
+  <div class="container">
+    <div class="principal-grid">
+      <div class="principal-img fade-in">
+        <div class="principal-avatar">👩‍💼</div>
+        <div class="principal-badge">
+          <strong>Mrs. Aashi Mehta</strong>
+          <span>Principal & Founder</span>
+        </div>
+      </div>
+      <div class="principal-message fade-up">
+        <div class="section-heading" style="text-align:left;margin-bottom:20px;">
+          <span class="tag">Principal's Message</span>
+          <h2>A Message from Our Principal</h2>
+          <div class="divider" style="margin-left:0;"></div>
+        </div>
+        <div class="quote-mark">"</div>
+        <p>At Aashi Forest Skool, we believe that education is not merely about filling young minds with information — it is about igniting a lifelong love for learning. Our unique approach integrates the wisdom of nature with modern pedagogy, helping each child discover their unique strengths.</p>
+        <p style="margin-top:14px;">When a child learns to observe a butterfly emerging from its cocoon, they understand resilience. When they tend to a sapling and watch it grow, they learn patience and responsibility. This is education in its truest, most beautiful form.</p>
+        <p style="margin-top:14px;font-weight:600;color:var(--navy);">We invite you to be part of this journey."</p>
+        <div style="margin-top:24px;">
+          <a href="pages/about.html" class="btn btn-primary">Read Full Message →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     FAQ SECTION
+══════════════════════════════════════════════ -->
+<section class="section" style="background:var(--sky);">
+  <div class="container">
+    <div class="section-heading fade-up">
+      <span class="tag">FAQ</span>
+      <h2>Frequently Asked Questions</h2>
+      <p>Quick answers to what parents ask us most.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="faq-grid">
+      <div>
+        <div class="faq-item">
+          <div class="faq-question">What board does Aashi Forest Skool follow? <span class="icon">+</span></div>
+          <div class="faq-answer"><p>We are affiliated with the Central Board of Secondary Education (CBSE), New Delhi. Our curriculum follows the National Curriculum Framework with nature-integrated learning enrichments.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">What is the admission process? <span class="icon">+</span></div>
+          <div class="faq-answer"><p>Admissions involve an online application, followed by an interaction session for the child and parents. For Classes IX and above, there is a simple entrance assessment. Admission is granted on merit and seat availability.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Is transportation available? <span class="icon">+</span></div>
+          <div class="faq-answer"><p>Yes, we operate GPS-tracked school buses covering 25+ routes across Pune. All buses are equipped with trained attendants and first-aid kits. Live tracking is available for parents via our mobile app.</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="faq-item">
+          <div class="faq-question">Do you offer scholarships? <span class="icon">+</span></div>
+          <div class="faq-answer"><p>We offer merit-based scholarships for academically exceptional students (top 3 in previous class) and need-based fee concessions. Special scholarships exist for national-level sports and arts achievers.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">What extracurricular activities are available? <span class="icon">+</span></div>
+          <div class="faq-answer"><p>We offer 30+ clubs and activities including robotics, nature photography, theatre, classical dance, chess, cricket, swimming, debate, coding, pottery, and environmental action groups.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">How do you ensure student safety? <span class="icon">+</span></div>
+          <div class="faq-answer"><p>Campus-wide CCTV, biometric entry, trained security staff 24×7, a dedicated counselor, anti-bullying policy, and regular safety drills ensure every child feels safe and protected always.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     CTA BANNER
+══════════════════════════════════════════════ -->
+<section class="cta-banner">
+  <div class="container">
+    <div class="cta-content fade-up">
+      <h2>Begin Your Child's Journey with Us</h2>
+      <p>Admissions for 2025-26 are now open. Seats are limited — don't miss your chance!</p>
+      <div class="cta-actions">
+        <a href="pages/admissions.html#apply" class="btn btn-gold">Apply Online Now →</a>
+        <a href="pages/contact.html" class="btn btn-white">Schedule Campus Visit</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div id="footer-placeholder"></div>
+
+<!-- Lightbox -->
+<div id="lightbox" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.92);align-items:center;justify-content:center;flex-direction:column;" onclick="closeLightbox()">
+  <img src="" alt="" style="max-width:90vw;max-height:82vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,0.5);">
+  <div class="lb-caption" style="color:#fff;margin-top:12px;font-size:0.9rem;"></div>
+</div>
+
+<script>
+  // Load header & footer via fetch
+  fetch('partials/header.html').then(r=>r.text()).then(h=>{
+    document.getElementById('header-placeholder').innerHTML = h;
+    // Re-init after load
+    if(typeof initAfterHeader === 'function') initAfterHeader();
+  });
+  fetch('partials/footer.html').then(r=>r.text()).then(f=>{
+    document.getElementById('footer-placeholder').innerHTML = f;
+  });
+  // lightbox display fix
+  document.getElementById('lightbox').style.display = '';
+  document.getElementById('lightbox').style.display = 'none';
+  window.openLightbox = function(src, cap) {
+    const lb = document.getElementById('lightbox');
+    lb.querySelector('img').src = src;
+    lb.querySelector('.lb-caption').textContent = cap||'';
+    lb.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  };
+  window.closeLightbox = function() {
+    document.getElementById('lightbox').style.display = 'none';
+    document.body.style.overflow = '';
+  };
+</script>
+<script src="js/main.js"></script>
+</body>
+</html>

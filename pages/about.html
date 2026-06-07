@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Aashi Forest Skool</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <style>
+    .history-timeline { position: relative; padding: 20px 0; }
+    .history-timeline::before { content:''; position:absolute; left:50%; top:0; bottom:0; width:3px; background:linear-gradient(180deg,var(--blue),var(--gold)); transform:translateX(-50%); }
+    .timeline-item { display:flex; gap:32px; align-items:flex-start; margin-bottom:48px; position:relative; }
+    .timeline-item:nth-child(odd) { flex-direction:row-reverse; }
+    .timeline-item:nth-child(odd) .tl-content { text-align:right; }
+    .tl-year { flex-shrink:0; width:80px; height:80px; background:linear-gradient(135deg,var(--navy),var(--blue)); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:900; font-size:0.85rem; box-shadow:0 4px 20px rgba(37,99,235,0.4); border:4px solid var(--white); z-index:1; }
+    .tl-content { flex:1; background:var(--white); border-radius:var(--radius); padding:24px; box-shadow:var(--shadow); }
+    .tl-content h4 { font-size:1.05rem; margin-bottom:8px; color:var(--blue); }
+    .tl-content p { font-size:0.88rem; color:var(--text-light); }
+    .vision-mission-grid { display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+    .vm-card { padding:40px; border-radius:var(--radius-lg); text-align:center; }
+    .vm-card.vision-card { background:linear-gradient(135deg,var(--navy),var(--blue)); color:#fff; }
+    .vm-card.mission-card { background:linear-gradient(135deg,var(--gold-dark),var(--gold)); color:#fff; }
+    .vm-icon { font-size:4rem; margin-bottom:20px; }
+    .vm-card h3 { font-size:1.8rem; margin-bottom:16px; }
+    .vm-card p { opacity:0.92; line-height:1.8; font-size:1.02rem; }
+    .management-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+    .member-card { text-align:center; padding:32px 24px; }
+    .member-avatar { width:100px; height:100px; border-radius:50%; margin:0 auto 16px; display:flex; align-items:center; justify-content:center; font-size:3rem; }
+    .member-card h4 { font-size:1rem; margin-bottom:4px; }
+    .member-card .role { color:var(--blue); font-size:0.82rem; font-weight:700; }
+    .member-card p { font-size:0.82rem; color:var(--text-light); margin-top:10px; }
+    .infra-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+    .infra-item { text-align:center; padding:28px 18px; background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow); transition:transform var(--transition); }
+    .infra-item:hover { transform:translateY(-4px); }
+    .infra-icon { font-size:2.5rem; margin-bottom:12px; }
+    .infra-item h5 { font-size:0.92rem; margin-bottom:6px; }
+    .infra-item p { font-size:0.78rem; color:var(--text-light); }
+    .affiliation-badges { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; }
+    .aff-badge { background:var(--white); border-radius:var(--radius); padding:20px 32px; box-shadow:var(--shadow); text-align:center; border-top:4px solid var(--blue); min-width:160px; }
+    .aff-badge .aff-icon { font-size:2.4rem; margin-bottom:10px; }
+    .aff-badge h5 { font-size:0.9rem; color:var(--navy); font-weight:700; }
+    .aff-badge p { font-size:0.78rem; color:var(--text-light); }
+    @media(max-width:768px) { .history-timeline::before{left:24px;} .timeline-item,.timeline-item:nth-child(odd){flex-direction:row;} .timeline-item:nth-child(odd) .tl-content{text-align:left;} .vision-mission-grid,.management-grid{grid-template-columns:1fr;} .infra-grid{grid-template-columns:repeat(2,1fr);} }
+  </style>
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+<!-- Page Hero -->
+<div class="page-hero">
+  <div class="container">
+    <h1>About Aashi Forest Skool</h1>
+    <p>20 years of nurturing young minds in the heart of nature — our story, our mission, our family.</p>
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> › <span>About Us</span>
+    </div>
+  </div>
+</div>
+
+<!-- History -->
+<section class="section" id="history">
+  <div class="container">
+    <div class="section-heading fade-up">
+      <span class="tag">Our Journey</span>
+      <h2>School History</h2>
+      <p>From a humble beginning in a forest clearing to one of Pune's most celebrated schools.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="history-timeline">
+      <div class="timeline-item fade-up">
+        <div class="tl-year">2005</div>
+        <div class="tl-content">
+          <h4>🌱 Foundation Year</h4>
+          <p>Mrs. Aashi Mehta founded the school with just 3 classrooms, 48 students and a dream to create nature-integrated education in Pune. The school was built amidst a 50-acre forest plot donated by the Mehta family trust.</p>
+        </div>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="tl-year">2008</div>
+        <div class="tl-content">
+          <h4>📜 CBSE Affiliation</h4>
+          <p>The school received full CBSE affiliation, expanding from Classes I–VIII to a complete K-10 school. Student strength grew to 450 with new science and computer labs inaugurated.</p>
+        </div>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="tl-year">2012</div>
+        <div class="tl-content">
+          <h4>🎓 Senior Secondary Launched</h4>
+          <p>Classes XI and XII (Science & Commerce streams) added. First Board exam batch achieves 94% pass rate. Sports ground and auditorium constructed.</p>
+        </div>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="tl-year">2018</div>
+        <div class="tl-content">
+          <h4>🏆 National Recognition</h4>
+          <p>Awarded "Best Green School of India" by CBSE. Smart classrooms installed in all sections. Robotics and Innovation Lab inaugurated. Student strength crosses 1,500.</p>
+        </div>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="tl-year">2024</div>
+        <div class="tl-content">
+          <h4>🌟 Today & Beyond</h4>
+          <p>Over 2,500 students, 120 faculty, 50+ acres of campus, 98.4% Board results. Ranked #1 school in Pune District. Arts stream and international exchange programs launched.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Vision & Mission -->
+<section class="section" id="vision" style="background:var(--sky);">
+  <div class="container">
+    <div class="section-heading fade-up">
+      <span class="tag">Our Purpose</span>
+      <h2>Vision & Mission</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="vision-mission-grid">
+      <div class="vm-card vision-card fade-up">
+        <div class="vm-icon">🎯</div>
+        <h3>Our Vision</h3>
+        <p>To be India's leading nature-integrated school that cultivates intellectually curious, emotionally resilient and environmentally conscious global citizens — young people who lead with wisdom, compassion and creativity.</p>
+      </div>
+      <div class="vm-card mission-card fade-up">
+        <div class="vm-icon">🚀</div>
+        <h3>Our Mission</h3>
+        <p>To provide world-class holistic education that balances academic excellence with character development, environmental stewardship, physical well-being and creative expression — equipping every child with skills for life, not just examinations.</p>
+      </div>
+    </div>
+    <div class="grid-3" style="margin-top:40px;">
+      <div class="card fade-up" style="padding:28px;text-align:center;">
+        <div style="font-size:2.4rem;margin-bottom:14px;">🌿</div>
+        <h4>Environmental Commitment</h4>
+        <p style="color:var(--text-light);font-size:0.88rem;margin-top:8px;">Zero-waste campus, solar energy, organic garden, rainwater harvesting — we practice what we teach.</p>
+      </div>
+      <div class="card fade-up" style="padding:28px;text-align:center;">
+        <div style="font-size:2.4rem;margin-bottom:14px;">💎</div>
+        <h4>Core Values</h4>
+        <p style="color:var(--text-light);font-size:0.88rem;margin-top:8px;">Integrity, Curiosity, Resilience, Empathy, Collaboration and Innovation guide everything we do at Aashi.</p>
+      </div>
+      <div class="card fade-up" style="padding:28px;text-align:center;">
+        <div style="font-size:2.4rem;margin-bottom:14px;">🤝</div>
+        <h4>Community Partnership</h4>
+        <p style="color:var(--text-light);font-size:0.88rem;margin-top:8px;">Parents, teachers and students are equal partners in building a thriving, caring school community.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Management Committee -->
+<section class="section" id="management">
+  <div class="container">
+    <div class="section-heading fade-up">
+      <span class="tag">Leadership</span>
+      <h2>Management Committee</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="management-grid">
+      <div class="card member-card fade-up">
+        <div class="member-avatar" style="background:linear-gradient(135deg,#DBEAFE,#93C5FD);">👩‍💼</div>
+        <h4>Mrs. Aashi Mehta</h4>
+        <div class="role">🌿 Founder & Chairperson</div>
+        <p>M.Ed, Ph.D Education (Pune University). 30+ years in education. Pioneer of nature-integrated learning in India.</p>
+      </div>
+      <div class="card member-card fade-up">
+        <div class="member-avatar" style="background:linear-gradient(135deg,#DCFCE7,#86EFAC);">👨‍💼</div>
+        <h4>Mr. Rahul Mehta</h4>
+        <div class="role">💼 Managing Trustee</div>
+        <p>MBA (IIM Ahmedabad). Oversees school infrastructure, strategic development and financial management.</p>
+      </div>
+      <div class="card member-card fade-up">
+        <div class="member-avatar" style="background:linear-gradient(135deg,#FEF3C7,#FDE68A);">👩‍🏫</div>
+        <h4>Mrs. Sunita Patil</h4>
+        <div class="role">🎓 Principal</div>
+        <p>M.Sc, B.Ed (Gold Medalist). 22 years of teaching experience. Specialist in CBSE curriculum design and student counseling.</p>
+      </div>
+      <div class="card member-card fade-up">
+        <div class="member-avatar" style="background:linear-gradient(135deg,#FCE7F3,#F9A8D4);">👨‍🔬</div>
+        <h4>Dr. Kiran Desai</h4>
+        <div class="role">📚 Academic Director</div>
+        <p>Ph.D (Education Technology). Leads curriculum innovation, teacher training and academic excellence programs.</p>
+      </div>
+      <div class="card member-card fade-up">
+        <div class="member-avatar" style="background:linear-gradient(135deg,#EDE9FE,#C4B5FD);">👩‍💻</div>
+        <h4>Ms. Priya Joshi</h4>
+        <div class="role">💻 IT & Innovation Head</div>
+        <p>B.Tech, MCA. Manages smart classrooms, e-learning platforms, cybersecurity and digital infrastructure.</p>
+      </div>
+      <div class="card member-card fade-up">
+        <div class="member-avatar" style="background:linear-gradient(135deg,#FEE2E2,#FCA5A5);">👨‍⚕️</div>
+        <h4>Dr. Amit Kulkarni</h4>
+        <div class="role">❤️ Welfare & Counseling</div>
+        <p>M.A Psychology, Licensed Counselor. Heads student mental health, anti-bullying initiatives and parent liaison.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Infrastructure -->
+<section class="section" id="infrastructure" style="background:var(--sky);">
+  <div class="container">
+    <div class="section-heading fade-up">
+      <span class="tag">Our Campus</span>
+      <h2>World-Class Infrastructure</h2>
+      <p>Every facility designed to inspire, engage and empower our students.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="infra-grid">
+      <div class="infra-item fade-up"><div class="infra-icon">🏫</div><h5>60 Smart Classrooms</h5><p>Interactive whiteboards, high-speed internet, AC</p></div>
+      <div class="infra-item fade-up"><div class="infra-icon">🔬</div><h5>6 Science Labs</h5><p>Physics, Chemistry, Biology, Electronics, Robotics, 3D Print</p></div>
+      <div class="infra-item fade-up"><div class="infra-icon">💻</div><h5>3 Computer Labs</h5><p>180 workstations, latest software, AI tools</p></div>
+      <div class="infra-item fade-up"><div class="infra-icon">📚</div><h5>Library – 5000+ Books</h5><p>Digital catalog, e-journals, reading rooms</p></div>
+      <div class="infra-item fade-up"><div class="infra-icon">🏊</div><h5>Olympic Pool</h5><p>25m heated pool with trained coaches</p></div>
+      <div class="infra-item fade-up"><div class="infra-icon">🏏</div><h5>Cricket Ground</h5><p>Full-size turf pitch, practice nets</p></div>
+      <div class="infra-item fade-up"><div class="infra-icon">🎭</div><h5>1200-seat Auditorium</h5><p>State-of-the-art acoustics & lighting</p></div>
+      <div class="infra-item fade-up"><div class="infra-icon">🌳</div><h5>50-Acre Forest Campus</h5><p>Trails, garden, organic farm, open air classrooms</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Affiliations -->
+<section class="section" id="affiliations">
+  <div class="container">
+    <div class="section-heading fade-up">
+      <span class="tag">Recognition</span>
+      <h2>Accreditation & Affiliations</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="affiliation-badges">
+      <div class="aff-badge fade-up"><div class="aff-icon">📜</div><h5>CBSE Affiliated</h5><p>Since 2008</p></div>
+      <div class="aff-badge fade-up"><div class="aff-icon">🏆</div><h5>ISO 9001:2015</h5><p>Quality Certified</p></div>
+      <div class="aff-badge fade-up"><div class="aff-icon">🌿</div><h5>Green School Award</h5><p>CBSE 2018, 2022, 2024</p></div>
+      <div class="aff-badge fade-up"><div class="aff-icon">🌍</div><h5>UNESCO Network</h5><p>ASPnet Member</p></div>
+      <div class="aff-badge fade-up"><div class="aff-icon">⭐</div><h5>NABET Accredited</h5><p>National Board Rating</p></div>
+      <div class="aff-badge fade-up"><div class="aff-icon">🏅</div><h5>District Best School</h5><p>Pune 2022, 2023, 2024</p></div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script>
+  const base = '../';
+  fetch(base+'partials/header.html').then(r=>r.text()).then(h=>{ document.getElementById('header-placeholder').innerHTML=h; });
+  fetch(base+'partials/footer.html').then(r=>r.text()).then(f=>{ document.getElementById('footer-placeholder').innerHTML=f; });
+</script>
+<script src="../js/main.js"></script>
+</body>
+</html>

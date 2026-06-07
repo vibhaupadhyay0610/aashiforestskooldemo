@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academics | Aashi Forest Skool</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <style>
+    .course-tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:32px; }
+    .course-tab { padding:10px 22px; border-radius:999px; font-weight:700; font-size:0.88rem; background:var(--bg); color:var(--text); border:2px solid var(--border); cursor:pointer; transition:all 0.2s; }
+    .course-tab.active, .course-tab:hover { background:var(--blue); color:#fff; border-color:var(--blue); }
+    .course-panel { display:none; }
+    .course-panel.active { display:grid; grid-template-columns:1fr 1.2fr; gap:40px; align-items:start; }
+    .course-subjects { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0; }
+    .subject-chip { padding:8px 16px; background:var(--sky); color:var(--navy); border-radius:999px; font-size:0.82rem; font-weight:700; }
+    .calendar-table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+    .calendar-table th { background:linear-gradient(135deg,var(--navy),var(--blue)); color:#fff; padding:12px 16px; text-align:left; }
+    .calendar-table td { padding:12px 16px; border-bottom:1px solid var(--border); background:var(--white); }
+    .calendar-table tr:hover td { background:var(--sky); }
+    .exam-row { display:flex; gap:16px; padding:16px; background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow); margin-bottom:12px; align-items:center; }
+    .exam-badge { padding:8px 14px; border-radius:var(--radius); font-size:0.78rem; font-weight:700; white-space:nowrap; }
+    .download-card { display:flex; align-items:center; justify-content:space-between; padding:18px 22px; background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow); margin-bottom:12px; }
+    .download-card:hover { background:var(--sky); }
+    .dl-info { display:flex; align-items:center; gap:14px; }
+    .dl-icon { width:46px; height:46px; border-radius:12px; background:var(--sky); display:flex; align-items:center; justify-content:center; font-size:1.4rem; }
+    .dl-info h5 { font-size:0.92rem; margin-bottom:2px; }
+    .dl-info span { font-size:0.78rem; color:var(--text-light); }
+    @media(max-width:768px){ .course-panel.active{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+<div class="page-hero">
+  <div class="container">
+    <h1>Academics</h1>
+    <p>A rigorous, joyful curriculum from Pre-Primary to Class XII — building knowledge, skills and character.</p>
+    <div class="breadcrumb"><a href="../index.html">Home</a> › <span>Academics</span></div>
+  </div>
+</div>
+
+<!-- Courses -->
+<section class="section" id="courses">
+  <div class="container">
+    <div class="section-heading fade-up">
+      <span class="tag">Programs</span>
+      <h2>Courses & Classes Offered</h2>
+      <p>Select a level to explore subjects, teaching methodology and learning outcomes.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="course-tabs fade-up">
+      <button class="course-tab active" onclick="showCourse('preprimary',this)">🌈 Pre-Primary</button>
+      <button class="course-tab" onclick="showCourse('primary',this)">📖 Primary (I–V)</button>
+      <button class="course-tab" onclick="showCourse('middle',this)">🔬 Middle (VI–VIII)</button>
+      <button class="course-tab" onclick="showCourse('secondary',this)">📐 Secondary (IX–X)</button>
+      <button class="course-tab" onclick="showCourse('senior',this)">🎓 Senior (XI–XII)</button>
+    </div>
+
+    <div id="panel-preprimary" class="course-panel active">
+      <div>
+        <h3 style="font-size:1.6rem;margin-bottom:12px;">Pre-Primary Program</h3>
+        <p style="color:var(--text-light);margin-bottom:16px;">Our play-based early childhood program nurtures curiosity, social skills and foundational literacy through forest walks, sensory activities and storytelling.</p>
+        <div class="course-subjects">
+          <span class="subject-chip">Language Arts</span><span class="subject-chip">Numeracy</span>
+          <span class="subject-chip">Environmental Studies</span><span class="subject-chip">Art & Craft</span>
+          <span class="subject-chip">Music & Movement</span><span class="subject-chip">Physical Education</span>
+          <span class="subject-chip">Life Skills</span><span class="subject-chip">Digital Literacy</span>
+        </div>
+        <h4 style="margin-top:20px;margin-bottom:12px;">Key Features</h4>
+        <ul style="color:var(--text-light);font-size:0.9rem;padding-left:20px;">
+          <li style="margin-bottom:8px;">Child-to-teacher ratio: 15:1</li>
+          <li style="margin-bottom:8px;">Daily forest time and nature observation</li>
+          <li style="margin-bottom:8px;">Weekly parent progress sharing</li>
+          <li style="margin-bottom:8px;">No written exams — portfolio assessment</li>
+          <li>Bilingual: English + Hindi/Marathi</li>
+        </ul>
+      </div>
+      <div style="background:linear-gradient(135deg,#DBEAFE,#93C5FD);border-radius:var(--radius-lg);padding:40px;text-align:center;font-size:6rem;">🌈<br><p style="font-size:1rem;color:var(--navy);font-weight:700;margin-top:12px;">Ages 3–6</p></div>
+    </div>
+
+    <div id="panel-primary" class="course-panel">
+      <div>
+        <h3 style="font-size:1.6rem;margin-bottom:12px;">Primary School (Class I–V)</h3>
+        <p style="color:var(--text-light);margin-bottom:16px;">CBSE-aligned curriculum with activity-based, thematic learning. Strong focus on foundational literacy, numeracy, science curiosity and creative expression.</p>
+        <div class="course-subjects">
+          <span class="subject-chip">English</span><span class="subject-chip">Hindi</span>
+          <span class="subject-chip">Mathematics</span><span class="subject-chip">Environmental Science</span>
+          <span class="subject-chip">General Knowledge</span><span class="subject-chip">Computer Science</span>
+          <span class="subject-chip">Art & Craft</span><span class="subject-chip">Physical Education</span>
+          <span class="subject-chip">Value Education</span><span class="subject-chip">3rd Language</span>
+        </div>
+        <h4 style="margin-top:20px;margin-bottom:12px;">Key Features</h4>
+        <ul style="color:var(--text-light);font-size:0.9rem;padding-left:20px;">
+          <li style="margin-bottom:8px;">CBSE No-Detention Policy (Class I–VIII)</li>
+          <li style="margin-bottom:8px;">Monthly nature-based projects</li>
+          <li style="margin-bottom:8px;">Reading program with 100+ book challenge</li>
+          <li style="margin-bottom:8px;">Continuous & Comprehensive Evaluation</li>
+          <li>STEM kits and hands-on learning</li>
+        </ul>
+      </div>
+      <div style="background:linear-gradient(135deg,#DCFCE7,#86EFAC);border-radius:var(--radius-lg);padding:40px;text-align:center;font-size:6rem;">📖<br><p style="font-size:1rem;color:var(--navy);font-weight:700;margin-top:12px;">Classes I – V</p></div>
+    </div>
+
+    <div id="panel-middle" class="course-panel">
+      <div>
+        <h3 style="font-size:1.6rem;margin-bottom:12px;">Middle School (Class VI–VIII)</h3>
+        <p style="color:var(--text-light);margin-bottom:16px;">Deepening academic foundations while building critical thinking, leadership and research skills through project-based, collaborative learning.</p>
+        <div class="course-subjects">
+          <span class="subject-chip">English</span><span class="subject-chip">Hindi / Sanskrit</span>
+          <span class="subject-chip">Mathematics</span><span class="subject-chip">Science</span>
+          <span class="subject-chip">Social Science</span><span class="subject-chip">Computer Science</span>
+          <span class="subject-chip">Physical Education</span><span class="subject-chip">Art Education</span>
+          <span class="subject-chip">Work Education</span>
+        </div>
+      </div>
+      <div style="background:linear-gradient(135deg,#FEF3C7,#FDE68A);border-radius:var(--radius-lg);padding:40px;text-align:center;font-size:6rem;">🔬<br><p style="font-size:1rem;color:var(--navy);font-weight:700;margin-top:12px;">Classes VI – VIII</p></div>
+    </div>
+
+    <div id="panel-secondary" class="course-panel">
+      <div>
+        <h3 style="font-size:1.6rem;margin-bottom:12px;">Secondary (Class IX–X)</h3>
+        <p style="color:var(--text-light);margin-bottom:16px;">Rigorous board exam preparation with conceptual clarity, regular assessments, career counseling and strong practical lab exposure.</p>
+        <div class="course-subjects">
+          <span class="subject-chip">English Language</span><span class="subject-chip">Hindi / Sanskrit</span>
+          <span class="subject-chip">Mathematics</span><span class="subject-chip">Science</span>
+          <span class="subject-chip">Social Science</span><span class="subject-chip">Information Technology</span>
+        </div>
+        <p style="color:var(--text-light);font-size:0.9rem;margin-top:16px;"><strong>Board Result 2024:</strong> 98.4% pass rate | 12 students scored above 95% | 3 District Toppers</p>
+      </div>
+      <div style="background:linear-gradient(135deg,#EDE9FE,#C4B5FD);border-radius:var(--radius-lg);padding:40px;text-align:center;font-size:6rem;">📐<br><p style="font-size:1rem;color:var(--navy);font-weight:700;margin-top:12px;">Classes IX – X</p></div>
+    </div>
+
+    <div id="panel-senior" class="course-panel">
+      <div>
+        <h3 style="font-size:1.6rem;margin-bottom:12px;">Senior Secondary (Class XI–XII)</h3>
+        <p style="color:var(--text-light);margin-bottom:16px;">Three streams offered — Science, Commerce and Arts — with dedicated JEE/NEET coaching, internship programs and career counseling.</p>
+        <div class="course-subjects">
+          <span class="subject-chip">Physics</span><span class="subject-chip">Chemistry</span><span class="subject-chip">Biology</span>
+          <span class="subject-chip">Mathematics</span><span class="subject-chip">Computer Science</span>
+          <span class="subject-chip">Accountancy</span><span class="subject-chip">Business Studies</span>
+          <span class="subject-chip">Economics</span><span class="subject-chip">History</span><span class="subject-chip">Political Science</span>
+        </div>
+        <p style="color:var(--text-light);font-size:0.9rem;margin-top:16px;"><strong>2024 Highlights:</strong> 8 students cracked JEE Mains | 4 qualified NEET | 3 got direct college placements</p>
+      </div>
+      <div style="background:linear-gradient(135deg,#FEE2E2,#FCA5A5);border-radius:var(--radius-lg);padding:40px;text-align:center;font-size:6rem;">🎓<br><p style="font-size:1rem;color:var(--navy);font-weight:700;margin-top:12px;">Classes XI – XII</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Academic Calendar -->
+<section class="section" id="calendar" style="background:var(--sky);">
+  <div class="container">
+    <div class="section-heading fade-up">
+      <span class="tag">Schedule</span>
+      <h2>Academic Calendar 2025-26</h2>
+      <div class="divider"></div>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="calendar-table fade-up">
+        <thead><tr><th>Month</th><th>Academic Activities</th><th>Events & Exams</th><th>Holidays</th></tr></thead>
+        <tbody>
+          <tr><td><strong>June 2025</strong></td><td>School reopens, Orientation for new students</td><td>Parent Orientation Day (June 10)</td><td>Eid (varies)</td></tr>
+          <tr><td><strong>July 2025</strong></td><td>Curriculum begins, Unit 1 classes</td><td>Sports Day selections</td><td>–</td></tr>
+          <tr><td><strong>August 2025</strong></td><td>Mid-term Unit Test 1</td><td>Independence Day Celebration (Aug 15)</td><td>Independence Day</td></tr>
+          <tr><td><strong>September 2025</strong></td><td>Half-Yearly Exams (IX–XII)</td><td>Science Exhibition</td><td>Ganesh Chaturthi</td></tr>
+          <tr><td><strong>October 2025</strong></td><td>Unit 2 begins, Parent-Teacher Meetings</td><td>Annual Sports Day</td><td>Dussehra</td></tr>
+          <tr><td><strong>November 2025</strong></td><td>Unit Test 2, Board exam preparation starts</td><td>Cultural Festival</td><td>Diwali (5 days)</td></tr>
+          <tr><td><strong>December 2025</strong></td><td>Annual exams preparation</td><td>Annual Day (Dec 15)</td><td>Christmas</td></tr>
+          <tr><td><strong>January 2026</strong></td><td>Pre-Board Exams (IX–XII)</td><td>Republic Day (Jan 26), Science Fair</td><td>Republic Day</td></tr>
+          <tr><td><strong>February 2026</strong></td><td>CBSE Board Exams begin (X, XII)</td><td>Board Practical Exams</td><td>–</td></tr>
+          <tr><td><strong>March 2026</strong></td><td>Final Exams (I–IX, XI)</td><td>Annual Prize Distribution</td><td>Holi</td></tr>
+          <tr><td><strong>April 2026</strong></td><td>Result Declaration, Summer Camp</td><td>Farewell (Class X & XII)</td><td>Ram Navami</td></tr>
+          <tr><td><strong>May 2026</strong></td><td>Summer Vacation</td><td>Admission counseling</td><td>Summer Break</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Exam Schedule -->
+<section class="section" id="exams">
+  <div class="container">
+    <div class="section-heading fade-up">
+      <span class="tag">Examinations</span>
+      <h2>Examination Schedule</h2>
+      <div class="divider"></div>
+    </div>
+    <div style="max-width:760px;margin:0 auto;">
+      <div class="exam-row fade-up">
+        <span class="exam-badge badge-blue">Unit Test 1</span>
+        <div><strong>August 18–22, 2025</strong><p style="font-size:0.82rem;color:var(--text-light);margin:0;">All classes I–XII | Duration: 1.5 hrs per paper</p></div>
+      </div>
+      <div class="exam-row fade-up">
+        <span class="exam-badge badge-gold">Half-Yearly</span>
+        <div><strong>September 15–27, 2025</strong><p style="font-size:0.82rem;color:var(--text-light);margin:0;">Classes VI–XII | Full syllabus up to Unit 1 | 3 hrs per paper</p></div>
+      </div>
+      <div class="exam-row fade-up">
+        <span class="exam-badge badge-blue">Unit Test 2</span>
+        <div><strong>November 10–14, 2025</strong><p style="font-size:0.82rem;color:var(--text-light);margin:0;">All classes I–XII | Unit 2 syllabus only</p></div>
+      </div>
+      <div class="exam-row fade-up">
+        <span class="exam-badge" style="background:#DCFCE7;color:#14532D;">Pre-Board</span>
+        <div><strong>January 5–17, 2026</strong><p style="font-size:0.82rem;color:var(--text-light);margin:0;">Classes IX–XII only | Full CBSE pattern mock exams</p></div>
+      </div>
+      <div class="exam-row fade-up">
+        <span class="exam-badge" style="background:#FEE2E2;color:#991B1B;">Annual / CBSE Boards</span>
+        <div><strong>February–March 2026</strong><p style="font-size:0.82rem;color:var(--text-light);margin:0;">CBSE Board: X & XII | Annual exams: I–IX, XI</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Syllabus Downloads -->
+<section class="section" id="syllabus" style="background:var(--sky);">
+  <div class="container">
+    <div class="section-heading fade-up">
+      <span class="tag">Resources</span>
+      <h2>Study Materials & Syllabus</h2>
+      <div class="divider"></div>
+    </div>
+    <div style="max-width:700px;margin:0 auto;">
+      <div class="download-card card fade-up">
+        <div class="dl-info"><div class="dl-icon">📄</div><div><h5>Pre-Primary Curriculum Guide</h5><span>PDF • 1.2 MB • Updated June 2025</span></div></div>
+        <a href="#" class="btn btn-outline" style="padding:8px 18px;font-size:0.82rem;">⬇ Download</a>
+      </div>
+      <div class="download-card card fade-up">
+        <div class="dl-info"><div class="dl-icon">📄</div><div><h5>Classes I–V Syllabus 2025-26</h5><span>PDF • 2.4 MB • Updated June 2025</span></div></div>
+        <a href="#" class="btn btn-outline" style="padding:8px 18px;font-size:0.82rem;">⬇ Download</a>
+      </div>
+      <div class="download-card card fade-up">
+        <div class="dl-info"><div class="dl-icon">📄</div><div><h5>Classes VI–VIII Syllabus 2025-26</h5><span>PDF • 3.1 MB • Updated June 2025</span></div></div>
+        <a href="#" class="btn btn-outline" style="padding:8px 18px;font-size:0.82rem;">⬇ Download</a>
+      </div>
+      <div class="download-card card fade-up">
+        <div class="dl-info"><div class="dl-icon">📄</div><div><h5>Classes IX–X Syllabus 2025-26</h5><span>PDF • 4.2 MB • Updated June 2025</span></div></div>
+        <a href="#" class="btn btn-outline" style="padding:8px 18px;font-size:0.82rem;">⬇ Download</a>
+      </div>
+      <div class="download-card card fade-up">
+        <div class="dl-info"><div class="dl-icon">📄</div><div><h5>Classes XI–XII Syllabus 2025-26 (All Streams)</h5><span>PDF • 5.8 MB • Updated June 2025</span></div></div>
+        <a href="#" class="btn btn-outline" style="padding:8px 18px;font-size:0.82rem;">⬇ Download</a>
+      </div>
+      <div class="download-card card fade-up">
+        <div class="dl-info"><div class="dl-icon">📅</div><div><h5>Academic Calendar 2025-26 (Printable)</h5><span>PDF • 0.8 MB • Pocket-size format</span></div></div>
+        <a href="#" class="btn btn-outline" style="padding:8px 18px;font-size:0.82rem;">⬇ Download</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script>
+  function showCourse(id, btn) {
+    document.querySelectorAll('.course-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.course-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('panel-'+id).classList.add('active');
+    btn.classList.add('active');
+  }
+  const base = '../';
+  fetch(base+'partials/header.html').then(r=>r.text()).then(h=>{ document.getElementById('header-placeholder').innerHTML=h; });
+  fetch(base+'partials/footer.html').then(r=>r.text()).then(f=>{ document.getElementById('footer-placeholder').innerHTML=f; });
+</script>
+<script src="../js/main.js"></script>
+</body>
+</html>

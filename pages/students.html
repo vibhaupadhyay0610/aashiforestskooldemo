@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Corner | Aashi Forest Skool</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <style>
+    .student-tabs { display:flex; gap:0; border-bottom:2px solid var(--border); margin-bottom:36px; overflow-x:auto; }
+    .stab { padding:14px 28px; font-weight:700; font-size:0.92rem; color:var(--text-light); cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-2px; white-space:nowrap; transition:all 0.2s; }
+    .stab.active,.stab:hover { color:var(--blue); border-bottom-color:var(--blue); }
+    .stab-panel { display:none; }
+    .stab-panel.active { display:block; animation:fadeSlide 0.3s ease; }
+    @keyframes fadeSlide { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+    .timetable-grid { display:grid; grid-template-columns:80px repeat(6,1fr); gap:2px; font-size:0.8rem; }
+    .tt-head { background:linear-gradient(135deg,var(--navy),var(--blue)); color:#fff; padding:10px 8px; text-align:center; font-weight:700; border-radius:6px; }
+    .tt-time { background:var(--sky); color:var(--navy); padding:10px 8px; text-align:center; font-weight:700; border-radius:6px; font-size:0.75rem; }
+    .tt-cell { background:var(--white); padding:10px 6px; text-align:center; border-radius:6px; box-shadow:var(--shadow); color:var(--text); font-size:0.78rem; }
+    .tt-cell strong { display:block; font-size:0.82rem; margin-bottom:2px; }
+    .tt-cell span { color:var(--text-light); font-size:0.7rem; }
+    .tt-break { background:linear-gradient(135deg,#FEF3C7,#FDE68A); }
+    .result-lookup { max-width:560px; margin:0 auto; background:var(--white); border-radius:var(--radius-lg); padding:36px; box-shadow:var(--shadow-lg); }
+    .result-lookup h4 { font-size:1.3rem; margin-bottom:6px; }
+    .result-lookup p { color:var(--text-light); font-size:0.88rem; margin-bottom:24px; }
+    .assignment-list { display:flex; flex-direction:column; gap:14px; }
+    .assignment-item { display:flex; align-items:center; gap:16px; padding:18px 22px; background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow); }
+    .asgn-icon { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0; }
+    .asgn-body { flex:1; }
+    .asgn-body h5 { font-size:0.92rem; margin-bottom:4px; }
+    .asgn-body p { font-size:0.78rem; color:var(--text-light); }
+    .asgn-due { text-align:right; flex-shrink:0; }
+    .asgn-due strong { display:block; font-size:0.82rem; color:var(--navy); }
+    .asgn-due span { font-size:0.72rem; color:var(--text-light); }
+    .elearn-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .elearn-card { padding:28px; text-align:center; border-radius:var(--radius); box-shadow:var(--shadow); transition:transform var(--transition); cursor:pointer; }
+    .elearn-card:hover { transform:translateY(-4px); }
+    .elearn-icon { font-size:3rem; margin-bottom:14px; }
+    .elearn-card h5 { font-size:0.95rem; margin-bottom:6px; }
+    .elearn-card p { font-size:0.8rem; color:var(--text-light); }
+    @media(max-width:768px){ .timetable-grid{grid-template-columns:64px repeat(6,1fr);font-size:0.68rem;} .elearn-grid{grid-template-columns:1fr 1fr;} }
+    @media(max-width:480px){ .elearn-grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+<div class="page-hero">
+  <div class="container">
+    <h1>Student Corner</h1>
+    <p>Your one-stop hub for timetable, assignments, results, e-learning resources and much more.</p>
+    <div class="breadcrumb"><a href="../index.html">Home</a> › <span>Student Corner</span></div>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <!-- Tabs -->
+    <div class="student-tabs">
+      <div class="stab active" onclick="showTab('timetable',this)">📅 Timetable</div>
+      <div class="stab" onclick="showTab('results',this)">📊 Results</div>
+      <div class="stab" onclick="showTab('assignments',this)">📝 Assignments</div>
+      <div class="stab" onclick="showTab('elearning',this)">💻 E-Learning</div>
+      <div class="stab" onclick="showTab('attendance',this)">✅ Attendance</div>
+    </div>
+
+    <!-- Timetable Panel -->
+    <div id="panel-timetable" class="stab-panel active">
+      <div class="section-heading" style="text-align:left;margin-bottom:24px;">
+        <span class="tag">Class IX – A (Sample)</span>
+        <h2>Weekly Timetable</h2>
+      </div>
+      <div style="overflow-x:auto;">
+        <div class="timetable-grid" style="min-width:680px;">
+          <div class="tt-head">Time</div>
+          <div class="tt-head">Mon</div><div class="tt-head">Tue</div><div class="tt-head">Wed</div>
+          <div class="tt-head">Thu</div><div class="tt-head">Fri</div><div class="tt-head">Sat</div>
+
+          <div class="tt-time">8:00–8:45</div>
+          <div class="tt-cell"><strong>English</strong><span>Ms. Sharma</span></div>
+          <div class="tt-cell"><strong>Maths</strong><span>Mr. Patil</span></div>
+          <div class="tt-cell"><strong>Science</strong><span>Mrs. Joshi</span></div>
+          <div class="tt-cell"><strong>English</strong><span>Ms. Sharma</span></div>
+          <div class="tt-cell"><strong>Hindi</strong><span>Mr. Kulkarni</span></div>
+          <div class="tt-cell"><strong>PT</strong><span>Mr. Rane</span></div>
+
+          <div class="tt-time">8:45–9:30</div>
+          <div class="tt-cell"><strong>Maths</strong><span>Mr. Patil</span></div>
+          <div class="tt-cell"><strong>Science</strong><span>Mrs. Joshi</span></div>
+          <div class="tt-cell"><strong>Soc. Sci.</strong><span>Ms. Desai</span></div>
+          <div class="tt-cell"><strong>Maths</strong><span>Mr. Patil</span></div>
+          <div class="tt-cell"><strong>Science</strong><span>Mrs. Joshi</span></div>
+          <div class="tt-cell"><strong>Art</strong><span>Ms. Nair</span></div>
+
+          <div class="tt-time">9:30–10:15</div>
+          <div class="tt-cell"><strong>Hindi</strong><span>Mr. Kulkarni</span></div>
+          <div class="tt-cell"><strong>English</strong><span>Ms. Sharma</span></div>
+          <div class="tt-cell"><strong>Maths</strong><span>Mr. Patil</span></div>
+          <div class="tt-cell"><strong>Science</strong><span>Mrs. Joshi</span></div>
+          <div class="tt-cell"><strong>Soc. Sci.</strong><span>Ms. Desai</span></div>
+          <div class="tt-cell"><strong>Computer</strong><span>Mr. Mehta</span></div>
+
+          <div class="tt-time">10:15–10:45</div>
+          <div class="tt-cell tt-break" style="grid-column:span 6;text-align:center;font-weight:700;color:#92400E;">☕ Morning Break</div>
+
+          <div class="tt-time">10:45–11:30</div>
+          <div class="tt-cell"><strong>Science</strong><span>Mrs. Joshi</span></div>
+          <div class="tt-cell"><strong>Soc. Sci.</strong><span>Ms. Desai</span></div>
+          <div class="tt-cell"><strong>English</strong><span>Ms. Sharma</span></div>
+          <div class="tt-cell"><strong>Hindi</strong><span>Mr. Kulkarni</span></div>
+          <div class="tt-cell"><strong>Maths</strong><span>Mr. Patil</span></div>
+          <div class="tt-cell"><strong>Library</strong><span>Ms. Iyer</span></div>
+
+          <div class="tt-time">11:30–12:15</div>
+          <div class="tt-cell"><strong>Soc. Sci.</strong><span>Ms. Desai</span></div>
+          <div class="tt-cell"><strong>Computer</strong><span>Mr. Mehta</span></div>
+          <div class="tt-cell"><strong>Hindi</strong><span>Mr. Kulkarni</span></div>
+          <div class="tt-cell"><strong>English</strong><span>Ms. Sharma</span></div>
+          <div class="tt-cell"><strong>PT</strong><span>Mr. Rane</span></div>
+          <div class="tt-cell"><strong>Value Ed.</strong><span>Mrs. Mehta</span></div>
+
+          <div class="tt-time">12:15–1:00</div>
+          <div class="tt-cell tt-break" style="grid-column:span 6;text-align:center;font-weight:700;color:#92400E;">🍱 Lunch Break</div>
+
+          <div class="tt-time">1:00–1:45</div>
+          <div class="tt-cell"><strong>Computer</strong><span>Mr. Mehta</span></div>
+          <div class="tt-cell"><strong>Art / Music</strong><span>Ms. Nair</span></div>
+          <div class="tt-cell"><strong>PT</strong><span>Mr. Rane</span></div>
+          <div class="tt-cell"><strong>Computer</strong><span>Mr. Mehta</span></div>
+          <div class="tt-cell"><strong>Project</strong><span>All Teachers</span></div>
+          <div class="tt-cell" style="background:var(--sky);color:var(--navy);font-weight:700;">School Ends<br><span>12:00 PM</span></div>
+
+          <div class="tt-time">1:45–2:30</div>
+          <div class="tt-cell"><strong>Nature Walk</strong><span>Group Activity</span></div>
+          <div class="tt-cell"><strong>Maths Lab</strong><span>Mr. Patil</span></div>
+          <div class="tt-cell"><strong>Science Lab</strong><span>Mrs. Joshi</span></div>
+          <div class="tt-cell"><strong>Language Lab</strong><span>Ms. Sharma</span></div>
+          <div class="tt-cell"><strong>Free Period</strong><span>Self Study</span></div>
+          <div class="tt-cell" style="background:var(--sky);"></div>
+        </div>
+      </div>
+      <p style="margin-top:16px;font-size:0.82rem;color:var(--text-light);">📌 Timetable subject to change. Check notice board for any updates. Contact class teacher for queries.</p>
+    </div>
+
+    <!-- Results Panel -->
+    <div id="panel-results" class="stab-panel">
+      <div class="result-lookup">
+        <h4>📊 Check Your Results</h4>
+        <p>Enter your roll number and date of birth to view your latest exam results.</p>
+        <form onsubmit="lookupResult(event)">
+          <div class="form-group">
+            <label class="form-label">Roll Number *</label>
+            <input type="text" class="form-input" placeholder="e.g. 2025IX001" required id="rollInput">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Select Class *</label>
+            <select class="form-select" required>
+              <option value="">Choose your class</option>
+              <option>Class I</option><option>Class II</option><option>Class III</option>
+              <option>Class IV</option><option>Class V</option><option>Class VI</option>
+              <option>Class VII</option><option>Class VIII</option><option>Class IX</option>
+              <option>Class X</option><option>Class XI</option><option>Class XII</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Date of Birth *</label>
+            <input type="date" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Exam Type *</label>
+            <select class="form-select" required>
+              <option value="">Select exam</option>
+              <option>Unit Test 1 (2025)</option>
+              <option>Half-Yearly (2025)</option>
+              <option>Unit Test 2 (2025)</option>
+              <option>Annual Exam (2025)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">View Result →</button>
+        </form>
+        <div id="resultBox" style="display:none;margin-top:24px;padding:20px;background:var(--sky);border-radius:var(--radius);">
+          <h5 style="color:var(--navy);margin-bottom:12px;">📋 Result for Roll No: <span id="rollDisplay"></span></h5>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:0.85rem;">
+            <div>English: <strong>87/100</strong></div>
+            <div>Hindi: <strong>79/100</strong></div>
+            <div>Mathematics: <strong>92/100</strong></div>
+            <div>Science: <strong>88/100</strong></div>
+            <div>Social Science: <strong>84/100</strong></div>
+            <div>Computer: <strong>95/100</strong></div>
+          </div>
+          <div style="margin-top:14px;padding:12px;background:var(--white);border-radius:var(--radius);display:flex;justify-content:space-between;align-items:center;">
+            <div><strong>Total: 525/600</strong> | Percentage: <strong>87.5%</strong></div>
+            <span class="badge badge-green" style="font-size:0.85rem;">PASS ✓</span>
+          </div>
+          <a href="#" class="btn btn-outline" style="margin-top:12px;font-size:0.82rem;padding:8px 18px;">⬇ Download Marksheet</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Assignments Panel -->
+    <div id="panel-assignments" class="stab-panel">
+      <div class="section-heading" style="text-align:left;margin-bottom:24px;">
+        <h2>Pending Assignments</h2>
+        <p style="color:var(--text-light);">Showing assignments for Class IX – A (November 2025)</p>
+      </div>
+      <div class="assignment-list">
+        <div class="assignment-item">
+          <div class="asgn-icon" style="background:#DBEAFE;">📐</div>
+          <div class="asgn-body">
+            <h5>Mathematics – Chapter 8: Quadrilaterals</h5>
+            <p>Exercise 8.1 (Q1–Q10), Exercise 8.2 (Q1–Q5). Show all working steps.</p>
+          </div>
+          <div class="asgn-due"><strong>Nov 22</strong><span class="badge badge-gold" style="font-size:0.72rem;margin-top:4px;">Due Soon</span></div>
+        </div>
+        <div class="assignment-item">
+          <div class="asgn-icon" style="background:#DCFCE7;">✏️</div>
+          <div class="asgn-body">
+            <h5>English – Essay Writing: "My Dream School"</h5>
+            <p>500–600 words. Include introduction, 3 body paragraphs and conclusion. Typed or handwritten.</p>
+          </div>
+          <div class="asgn-due"><strong>Nov 25</strong><span class="badge badge-blue" style="font-size:0.72rem;margin-top:4px;">Upcoming</span></div>
+        </div>
+        <div class="assignment-item">
+          <div class="asgn-icon" style="background:#FEF3C7;">🔬</div>
+          <div class="asgn-body">
+            <h5>Science – Lab Report: Photosynthesis Experiment</h5>
+            <p>Submit completed lab report with observations, diagrams and conclusions.</p>
+          </div>
+          <div class="asgn-due"><strong>Nov 28</strong><span class="badge badge-blue" style="font-size:0.72rem;margin-top:4px;">Upcoming</span></div>
+        </div>
+        <div class="assignment-item">
+          <div class="asgn-icon" style="background:#EDE9FE;">🌍</div>
+          <div class="asgn-body">
+            <h5>Social Science – Map Work: Indian Rivers</h5>
+            <p>Label all major rivers of India on an outline map. Color-code by river basin.</p>
+          </div>
+          <div class="asgn-due"><strong>Dec 2</strong><span class="badge badge-blue" style="font-size:0.72rem;margin-top:4px;">Upcoming</span></div>
+        </div>
+        <div class="assignment-item" style="opacity:0.6;">
+          <div class="asgn-icon" style="background:#DCFCE7;">💻</div>
+          <div class="asgn-body">
+            <h5>Computer Science – Python Program: Fibonacci Series</h5>
+            <p>Write and run a Python program to print Fibonacci series up to n terms.</p>
+          </div>
+          <div class="asgn-due"><strong>Nov 18</strong><span class="badge badge-green" style="font-size:0.72rem;margin-top:4px;">Submitted</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- E-Learning Panel -->
+    <div id="panel-elearning" class="stab-panel">
+      <div class="section-heading" style="text-align:left;margin-bottom:24px;">
+        <h2>E-Learning Resources</h2>
+        <p style="color:var(--text-light);">Access study materials, video lectures, practice tests and more.</p>
+      </div>
+      <div class="elearn-grid">
+        <div class="elearn-card fade-up" style="background:linear-gradient(135deg,#DBEAFE,#93C5FD);" onclick="showToast('Launching Video Lectures portal...')">
+          <div class="elearn-icon">🎥</div>
+          <h5>Video Lectures</h5>
+          <p>Subject-wise recorded lessons by expert faculty. Watch anytime, anywhere.</p>
+          <a class="btn btn-primary" style="margin-top:14px;font-size:0.82rem;padding:8px 18px;">Access Now →</a>
+        </div>
+        <div class="elearn-card fade-up" style="background:linear-gradient(135deg,#DCFCE7,#86EFAC);" onclick="showToast('Opening Practice Tests...')">
+          <div class="elearn-icon">✏️</div>
+          <h5>Practice Tests</h5>
+          <p>Chapter-wise MCQs, past papers and mock tests with instant results.</p>
+          <a class="btn btn-primary" style="margin-top:14px;font-size:0.82rem;padding:8px 18px;">Take a Test →</a>
+        </div>
+        <div class="elearn-card fade-up" style="background:linear-gradient(135deg,#FEF3C7,#FDE68A);" onclick="showToast('Opening Study Notes...')">
+          <div class="elearn-icon">📖</div>
+          <h5>Study Notes</h5>
+          <p>Chapter summaries, important formulae, mind maps and revision guides.</p>
+          <a class="btn btn-primary" style="margin-top:14px;font-size:0.82rem;padding:8px 18px;">Download →</a>
+        </div>
+        <div class="elearn-card fade-up" style="background:linear-gradient(135deg,#EDE9FE,#C4B5FD);" onclick="showToast('Opening Digital Library...')">
+          <div class="elearn-icon">📚</div>
+          <h5>Digital Library</h5>
+          <p>5000+ e-books, reference materials and research journals available online.</p>
+          <a class="btn btn-primary" style="margin-top:14px;font-size:0.82rem;padding:8px 18px;">Browse Library →</a>
+        </div>
+        <div class="elearn-card fade-up" style="background:linear-gradient(135deg,#FEE2E2,#FCA5A5);" onclick="showToast('Opening Live Classes...')">
+          <div class="elearn-icon">🎓</div>
+          <h5>Live Classes</h5>
+          <p>Attend real-time doubt-clearing sessions and special revision lectures.</p>
+          <a class="btn btn-primary" style="margin-top:14px;font-size:0.82rem;padding:8px 18px;">Join Live →</a>
+        </div>
+        <div class="elearn-card fade-up" style="background:linear-gradient(135deg,#DBEAFE,#EDE9FE);" onclick="showToast('Opening Science Simulations...')">
+          <div class="elearn-icon">🔬</div>
+          <h5>Virtual Labs</h5>
+          <p>Interactive science simulations — conduct experiments digitally at home.</p>
+          <a class="btn btn-primary" style="margin-top:14px;font-size:0.82rem;padding:8px 18px;">Explore →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Attendance Panel -->
+    <div id="panel-attendance" class="stab-panel">
+      <div style="max-width:560px;margin:0 auto;">
+        <div class="result-lookup">
+          <h4>✅ Check Attendance</h4>
+          <p>View your monthly and cumulative attendance record for this academic year.</p>
+          <form onsubmit="lookupAttendance(event)">
+            <div class="form-group">
+              <label class="form-label">Roll Number *</label>
+              <input type="text" class="form-input" placeholder="e.g. 2025IX001" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Date of Birth *</label>
+              <input type="date" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Month *</label>
+              <select class="form-select" required>
+                <option value="">Select month</option>
+                <option>June 2025</option><option>July 2025</option><option>August 2025</option>
+                <option>September 2025</option><option>October 2025</option><option>November 2025</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">View Attendance →</button>
+          </form>
+          <div id="attendanceBox" style="display:none;margin-top:24px;">
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;text-align:center;">
+              <div style="padding:20px;background:var(--sky);border-radius:var(--radius);">
+                <strong style="font-size:1.8rem;color:var(--blue);display:block;">24</strong>
+                <span style="font-size:0.78rem;color:var(--text-light);">Days Present</span>
+              </div>
+              <div style="padding:20px;background:#FEF3C7;border-radius:var(--radius);">
+                <strong style="font-size:1.8rem;color:var(--gold-dark);display:block;">2</strong>
+                <span style="font-size:0.78rem;color:var(--text-light);">Days Absent</span>
+              </div>
+              <div style="padding:20px;background:#DCFCE7;border-radius:var(--radius);">
+                <strong style="font-size:1.8rem;color:var(--green);display:block;">92%</strong>
+                <span style="font-size:0.78rem;color:var(--text-light);">Attendance %</span>
+              </div>
+            </div>
+            <p style="margin-top:16px;font-size:0.82rem;color:var(--text-light);">📌 CBSE mandates minimum 75% attendance. Current status: <strong style="color:var(--green);">Good ✓</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script>
+  function showTab(id, el) {
+    document.querySelectorAll('.stab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.stab').forEach(t => t.classList.remove('active'));
+    document.getElementById('panel-'+id).classList.add('active');
+    el.classList.add('active');
+  }
+  function lookupResult(e) {
+    e.preventDefault();
+    const roll = document.getElementById('rollInput').value;
+    document.getElementById('rollDisplay').textContent = roll;
+    document.getElementById('resultBox').style.display = 'block';
+  }
+  function lookupAttendance(e) {
+    e.preventDefault();
+    document.getElementById('attendanceBox').style.display = 'block';
+  }
+  const base = '../';
+  fetch(base+'partials/header.html').then(r=>r.text()).then(h=>{ document.getElementById('header-placeholder').innerHTML=h; });
+  fetch(base+'partials/footer.html').then(r=>r.text()).then(f=>{ document.getElementById('footer-placeholder').innerHTML=f; });
+</script>
+<script src="../js/main.js"></script>
+</body>
+</html>

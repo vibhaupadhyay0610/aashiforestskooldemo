@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Achievements | Aashi Forest Skool</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <style>
+    .ach-tabs { display:flex; gap:0; border-bottom:2px solid var(--border); margin-bottom:36px; overflow-x:auto; }
+    .ach-tab { padding:14px 28px; font-weight:700; font-size:0.92rem; color:var(--text-light); cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-2px; white-space:nowrap; transition:all 0.2s; }
+    .ach-tab.active { color:var(--blue); border-bottom-color:var(--blue); }
+    .ach-tab:hover { color:var(--blue); }
+    .ach-panel { display:none; }
+    .ach-panel.active { display:block; }
+    .ach-card-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+    .ach-big-card { background:var(--white); border-radius:var(--radius-lg); padding:32px; box-shadow:var(--shadow); display:flex; gap:22px; align-items:flex-start; }
+    .ach-medal { width:70px; height:70px; border-radius:18px; display:flex; align-items:center; justify-content:center; font-size:2rem; flex-shrink:0; }
+    .ach-big-card h4 { font-size:1.05rem; margin-bottom:6px; }
+    .ach-big-card .ach-meta { font-size:0.8rem; color:var(--blue); font-weight:700; margin-bottom:8px; }
+    .ach-big-card p { font-size:0.85rem; color:var(--text-light); line-height:1.7; }
+    .award-row { display:flex; align-items:center; gap:20px; padding:20px; background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow); margin-bottom:14px; }
+    .award-year { width:60px; height:60px; border-radius:14px; background:linear-gradient(135deg,var(--gold-dark),var(--gold)); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:0.85rem; flex-shrink:0; }
+    .award-info h5 { font-size:0.95rem; margin-bottom:4px; }
+    .award-info p { font-size:0.82rem; color:var(--text-light); }
+    .award-given-by { margin-left:auto; text-align:right; font-size:0.78rem; color:var(--text-light); flex-shrink:0; }
+    .award-given-by strong { display:block; color:var(--navy); }
+    @media(max-width:900px){ .ach-card-grid{grid-template-columns:1fr 1fr;} }
+    @media(max-width:540px){ .ach-card-grid{grid-template-columns:1fr;} .ach-big-card{flex-direction:column;} }
+  </style>
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+<div class="page-hero">
+  <div class="container">
+    <h1>Achievements</h1>
+    <p>Celebrating the brilliance of our students, teachers and institution — every award tells a story of excellence.</p>
+    <div class="breadcrumb"><a href="../index.html">Home</a> › <span>Achievements</span></div>
+  </div>
+</div>
+
+<!-- Stats -->
+<div class="stats-strip">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item"><span class="stat-number" data-target="250" data-suffix="+">0</span><span class="stat-label">Awards Won</span></div>
+      <div class="stat-item"><span class="stat-number" data-target="48" data-suffix="">0</span><span class="stat-label">National Level</span></div>
+      <div class="stat-item"><span class="stat-number" data-target="12" data-suffix="">0</span><span class="stat-label">International</span></div>
+      <div class="stat-item"><span class="stat-number" data-target="20" data-suffix="">0</span><span class="stat-label">Years of Excellence</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading fade-up">
+      <span class="tag">Our Pride</span>
+      <h2>Hall of Achievements</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="ach-tabs">
+      <div class="ach-tab active" onclick="showAch('students',this)">👨‍🎓 Students</div>
+      <div class="ach-tab" onclick="showAch('teachers',this)">👩‍🏫 Teachers</div>
+      <div class="ach-tab" onclick="showAch('sports',this)">⚽ Sports</div>
+      <div class="ach-tab" onclick="showAch('school',this)">🏆 School Awards</div>
+    </div>
+
+    <!-- Students -->
+    <div id="panel-students" class="ach-panel active">
+      <div class="ach-card-grid">
+        <div class="ach-big-card fade-up">
+          <div class="ach-medal" style="background:linear-gradient(135deg,#FEF3C7,#FDE68A);">🥇</div>
+          <div>
+            <h4>Ananya Sharma — AIR 142, JEE Advanced 2024</h4>
+            <div class="ach-meta">🎓 Science Stream | Class XII (2024)</div>
+            <p>Ananya scored 98.6% in boards and secured AIR 142 in JEE Advanced. Now studying at IIT Bombay — Computer Science.</p>
+          </div>
+        </div>
+        <div class="ach-big-card fade-up">
+          <div class="ach-medal" style="background:linear-gradient(135deg,#DBEAFE,#93C5FD);">🏆</div>
+          <div>
+            <h4>Rohan Mehta — National Science Olympiad Gold</h4>
+            <div class="ach-meta">🔬 Class X | NSO National Winner 2024</div>
+            <p>Won Gold Medal at National Science Olympiad 2024, beating 2.4 lakh students across India. Scholarship awarded.</p>
+          </div>
+        </div>
+        <div class="ach-big-card fade-up">
+          <div class="ach-medal" style="background:linear-gradient(135deg,#DCFCE7,#86EFAC);">🎨</div>
+          <div>
+            <h4>Priya Kulkarni — National Art Excellence Award</h4>
+            <div class="ach-meta">🎨 Class IX | NCERT National Art Competition</div>
+            <p>Won 1st place in NCERT's National Children's Art Competition 2024. Her artwork was featured in the national catalogue.</p>
+          </div>
+        </div>
+        <div class="ach-big-card fade-up">
+          <div class="ach-medal" style="background:linear-gradient(135deg,#EDE9FE,#C4B5FD);">📖</div>
+          <div>
+            <h4>Aditya Nair — NEET Top Scorer from Maharashtra</h4>
+            <div class="ach-meta">🔬 Science Stream | NEET 2024 Rank 234</div>
+            <p>Scored 720/720 in NEET 2024. Maharashtra State Topper. Now enrolled at Seth GS Medical College, Mumbai.</p>
+          </div>
+        </div>
+        <div class="ach-big-card fade-up">
+          <div class="ach-medal" style="background:linear-gradient(135deg,#FEE2E2,#FCA5A5);">🌍</div>
+          <div>
+            <h4>Meera Joshi — UNESCO Young Environmental Leader</h4>
+            <div class="ach-meta">🌿 Class XI | UNESCO Award 2024</div>
+            <p>Selected as one of 10 Indian students for UNESCO's Young Environmental Leaders program. Represented India in Paris.</p>
+          </div>
+        </div>
+        <div class="ach-big-card fade-up">
+          <div class="ach-medal" style="background:linear-gradient(135deg,#FEF3C7,#FCD34D);">🤖</div>
+          <div>
+            <h4>Team RoboAashi — National Robotics Championship</h4>
+            <div class="ach-meta">💻 Class VIII–X | WRO India 2024</div>
+            <p>Our Robotics team won Silver at World Robot Olympiad India Finals 2024. Will represent India at international WRO.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Teachers -->
+    <div id="panel-teachers" class="ach-panel">
+      <div class="ach-card-grid">
+        <div class="ach-big-card fade-up">
+          <div class="ach-medal" style="background:linear-gradient(135deg,#FEF3C7,#FDE68A);">👩‍🏫</div>
+          <div>
+            <h4>Mrs. Sunita Joshi — National Best Teacher Award</h4>
+            <div class="ach-meta">🔬 Science Dept | Ministry of Education, 2023</div>
+            <p>Awarded the National Best Teacher Award by the Ministry of Education, Government of India for outstanding contribution to science education.</p>
+          </div>
+        </div>
+        <div class="ach-big-card fade-up">
+          <div class="ach-medal" style="background:linear-gradient(135deg,#DBEAFE,#93C5FD);">👨‍🏫</div>
+          <div>
+            <h4>Mr. Rajesh Patil — State Best Mathematics Teacher</h4>
+            <div class="ach-meta">📐 Maths Dept | Maharashtra Govt, 2024</div>
+            <p>Recognised by Maharashtra State Government as Best Mathematics Teacher. Known for his innovative problem-solving techniques.</p>
+          </div>
+        </div>
+        <div class="ach-big-card fade-up">
+          <div class="ach-medal" style="background:linear-gradient(135deg,#DCFCE7,#86EFAC);">🌿</div>
+          <div>
+            <h4>Ms. Priya Sharma — CBSE Excellence in Education Award</h4>
+            <div class="ach-meta">✏️ English Dept | CBSE, 2024</div>
+            <p>Awarded by CBSE for innovative use of storytelling and drama in teaching English. Conducted 30+ teacher training workshops.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sports -->
+    <div id="panel-sports" class="ach-panel">
+      <div class="ach-card-grid">
+        <div class="ach-big-card fade-up">
+          <div class="ach-medal" style="background:linear-gradient(135deg,#FEF3C7,#FDE68A);">🏏</div>
+          <div>
+            <h4>Under-17 Cricket — District Champions 2024</h4>
+            <div class="ach-meta">🏏 Undefeated Season | 8 Matches Won</div>
+            <p>Our Under-17 cricket team had an unbeaten run across the district tournament, winning the final by 94 runs against defending champions.</p>
+          </div>
+        </div>
+        <div class="ach-big-card fade-up">
+          <div class="ach-medal" style="background:linear-gradient(135deg,#DBEAFE,#93C5FD);">🏊</div>
+          <div>
+            <h4>Swimming — 6 State Medals in 2024</h4>
+            <div class="ach-meta">🥇 3 Gold, 2 Silver, 1 Bronze | State Championship</div>
+            <p>Our swimmers dominated the Maharashtra State School Swimming Championship. Tanvi Mehta set a new state record in 100m freestyle.</p>
+          </div>
+        </div>
+        <div class="ach-big-card fade-up">
+          <div class="ach-medal" style="background:linear-gradient(135deg,#DCFCE7,#86EFAC);">♟️</div>
+          <div>
+            <h4>Chess — National Schools Championship Finalist</h4>
+            <div class="ach-meta">♟️ Under-14 Category | SGFI Nationals 2024</div>
+            <p>Arjun Desai (Class VIII) reached the finals of SGFI National School Chess Championship, finishing 3rd in India Under-14.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- School Awards -->
+    <div id="panel-school" class="ach-panel">
+      <div class="award-row fade-up">
+        <div class="award-year">2024</div>
+        <div class="award-info"><h5>🏆 Best Green School of India</h5><p>For outstanding eco-friendly initiatives and environmental education integration</p></div>
+        <div class="award-given-by"><strong>CBSE, New Delhi</strong><span>National Level</span></div>
+      </div>
+      <div class="award-row fade-up">
+        <div class="award-year">2024</div>
+        <div class="award-info"><h5>🌟 #1 School in Pune District</h5><p>Rankings based on Board results, infrastructure, faculty quality and student outcomes</p></div>
+        <div class="award-given-by"><strong>Education Times</strong><span>District Level</span></div>
+      </div>
+      <div class="award-row fade-up">
+        <div class="award-year">2023</div>
+        <div class="award-info"><h5>🎓 Best Innovative School</h5><p>For STEM integration, robotics lab, virtual classrooms and AI-based learning tools</p></div>
+        <div class="award-given-by"><strong>Hindustan Times</strong><span>National Level</span></div>
+      </div>
+      <div class="award-row fade-up">
+        <div class="award-year">2022</div>
+        <div class="award-info"><h5>🌿 ISO 9001:2015 Certification</h5><p>For quality management systems in educational delivery and administration</p></div>
+        <div class="award-given-by"><strong>Bureau Veritas</strong><span>International</span></div>
+      </div>
+      <div class="award-row fade-up">
+        <div class="award-year">2021</div>
+        <div class="award-info"><h5>🌍 UNESCO ASPnet Member School</h5><p>Recognized as an Associated Schools Project Network school for global citizenship education</p></div>
+        <div class="award-given-by"><strong>UNESCO</strong><span>International</span></div>
+      </div>
+      <div class="award-row fade-up">
+        <div class="award-year">2018</div>
+        <div class="award-info"><h5>⭐ NABET Quality Accreditation</h5><p>National Accreditation Board for Education and Training — highest quality rating</p></div>
+        <div class="award-given-by"><strong>QCI / NABET</strong><span>National Level</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script>
+  function showAch(id, el) {
+    document.querySelectorAll('.ach-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.ach-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('panel-'+id).classList.add('active');
+    el.classList.add('active');
+  }
+  const base = '../';
+  fetch(base+'partials/header.html').then(r=>r.text()).then(h=>{ document.getElementById('header-placeholder').innerHTML=h; });
+  fetch(base+'partials/footer.html').then(r=>r.text()).then(f=>{ document.getElementById('footer-placeholder').innerHTML=f; });
+</script>
+<script src="../js/main.js"></script>
+</body>
+</html>
